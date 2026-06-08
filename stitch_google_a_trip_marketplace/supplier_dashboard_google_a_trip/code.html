@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Supplier Dashboard | Google A Trip</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-bar {
+            transition: height 1s ease-in-out;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e2e2e9",
+                        "surface-container": "#eeedf4",
+                        "surface-container-low": "#f4f3fa",
+                        "outline-variant": "#c4c6d3",
+                        "on-surface-variant": "#434651",
+                        "tertiary-fixed": "#ffdbcf",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#fd5900",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1b20",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1a1b20",
+                        "inverse-surface": "#2f3036",
+                        "on-secondary-fixed": "#380d00",
+                        "background": "#faf8ff",
+                        "on-tertiary-fixed": "#380d00",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "tertiary": "#451200",
+                        "secondary-fixed-dim": "#ffb59a",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001945",
+                        "surface-bright": "#faf8ff",
+                        "on-tertiary-fixed-variant": "#7b2e0d",
+                        "on-secondary-fixed-variant": "#802900",
+                        "outline": "#747782",
+                        "primary-fixed-dim": "#b0c6ff",
+                        "on-secondary-container": "#501600",
+                        "surface": "#faf8ff",
+                        "primary": "#002155",
+                        "on-tertiary-container": "#ef875e",
+                        "primary-container": "#003580",
+                        "surface-container-highest": "#e2e2e9",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b0c6ff",
+                        "secondary-fixed": "#ffdbcf",
+                        "primary-fixed": "#d9e2ff",
+                        "surface-tint": "#375ca8",
+                        "on-primary-fixed-variant": "#1a438e",
+                        "on-primary-container": "#7fa1f2",
+                        "inverse-on-surface": "#f1f0f7",
+                        "secondary": "#a83900",
+                        "surface-dim": "#dad9e0",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e8e7ee",
+                        "tertiary-container": "#692101"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-sm": "4px",
+                        "stack-md": "12px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "section-gap": "64px",
+                        "margin-mobile": "16px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "price-display": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                        "price-display": ["24px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- Sidebar Navigation Shell -->
+<aside class="hidden md:flex flex-col h-screen left-0 w-64 fixed bg-surface-container shadow-sm p-stack-lg gap-stack-md z-50">
+<div class="mb-stack-lg">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Travel Hub</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Manage departures</p>
+</div>
+<nav class="flex flex-col gap-base flex-grow">
+<!-- Active State: Dashboard -->
+<a class="flex items-center gap-base bg-secondary-container text-on-secondary-container rounded-lg px-stack-md py-base scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-stack-md py-base hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+<span class="font-label-md text-label-md">My Departures</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-stack-md py-base hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-label-md text-label-md">Add Departure</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-stack-md py-base hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Bookings</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-stack-md py-base hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-stack-md py-base hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="reviews">reviews</span>
+<span class="font-label-md text-label-md">Reviews</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant px-stack-md py-base hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<button class="mt-auto bg-primary text-on-primary font-label-md text-label-md py-stack-md px-stack-lg rounded-lg shadow-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-base">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+            Create Trip
+        </button>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-grow md:ml-64 p-gutter max-w-container-max mx-auto w-full">
+<!-- Header Section -->
+<header class="flex justify-between items-center mb-section-gap">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Supplier Dashboard</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Welcome back, Himalayan Expeditions Ltd.</p>
+</div>
+<div class="flex items-center gap-stack-lg">
+<button class="relative p-base text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<div class="flex items-center gap-base">
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover border-2 border-outline-variant" data-alt="A professional headshot of a mature South Asian man in a smart casual blazer, looking confident and approachable. The background is a blurred high-end office setting with warm sunlight filtering through. The overall aesthetic is professional, reliable, and trustworthy, perfectly suited for a B2B travel business portal in light mode." src="https://lh3.googleusercontent.com/aida/AP1WRLs25Vy9peynHWM0Se6D2b8Y0pLDKW73dl-zzm-lBIj8uLlP53Pi4YWPD7ydPZ_0slJ0jU_MwtF-EX3TmmeZZ_9QE6xo7-sysmpoIZViHW9lMd3szThC-W8b-GW4vA9eNYK35onq8-iUkwyqeWWgBWUhrxJ4o5JQTVN4aqO9GrPnp2OB3tVOa7nq1a-ls_p3ddZ0bFhuKC4vkX3O4AX-RlbJnTU5ZHxecRxI88zKdeQ1ecmj8aRzghJxIA"/>
+<div class="hidden sm:block text-left">
+<p class="font-label-md text-label-md text-on-surface">Arjun Sharma</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Platinum Partner</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-stack-lg mb-section-gap">
+<!-- Total Bookings -->
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm flex flex-col gap-base">
+<div class="flex justify-between items-start">
+<div class="p-base bg-primary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="confirmation_number">confirmation_number</span>
+</div>
+<span class="text-green-600 font-label-md text-label-md flex items-center gap-1">
+                        +12% <span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-stack-md">Total Bookings</p>
+<h3 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">1,284</h3>
+</div>
+<!-- Revenue -->
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm flex flex-col gap-base">
+<div class="flex justify-between items-start">
+<div class="p-base bg-secondary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="payments">payments</span>
+</div>
+<span class="text-green-600 font-label-md text-label-md flex items-center gap-1">
+                        +8.4% <span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-stack-md">Revenue (₹)</p>
+<h3 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">₹42.8L</h3>
+</div>
+<!-- Active Departures -->
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm flex flex-col gap-base">
+<div class="flex justify-between items-start">
+<div class="p-base bg-tertiary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary-container" data-icon="explore">explore</span>
+</div>
+<span class="text-on-surface-variant font-label-md text-label-md flex items-center gap-1">
+                        Stable
+                    </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-stack-md">Active Departures</p>
+<h3 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">14</h3>
+</div>
+<!-- Seats Sold -->
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm flex flex-col gap-base">
+<div class="flex justify-between items-start">
+<div class="p-base bg-primary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="groups">groups</span>
+</div>
+<span class="text-secondary font-label-md text-label-md flex items-center gap-1">
+                        -2% <span class="material-symbols-outlined text-sm" data-icon="trending_down">trending_down</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-stack-md">Seats Sold</p>
+<h3 class="font-display-lg-mobile text-display-lg-mobile text-on-surface">86%</h3>
+</div>
+</section>
+<!-- Charts & Recent Activity Asymmetric Layout -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-stack-lg items-start">
+<!-- Revenue Trend Chart -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-stack-lg">
+<h4 class="font-headline-md text-headline-md text-on-surface">Revenue Trends</h4>
+<select class="bg-surface font-label-md text-label-md border-outline-variant rounded-lg py-1 px-base">
+<option>Last 6 Months</option>
+<option>Last Year</option>
+</select>
+</div>
+<div class="h-64 flex items-end justify-between gap-base pt-stack-lg px-base">
+<div class="flex-1 flex flex-col items-center gap-stack-sm">
+<div class="chart-bar w-full bg-primary/20 rounded-t-lg" style="height: 40%;"></div>
+<span class="text-label-md font-label-md text-on-surface-variant">Jan</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-stack-sm">
+<div class="chart-bar w-full bg-primary/20 rounded-t-lg" style="height: 65%;"></div>
+<span class="text-label-md font-label-md text-on-surface-variant">Feb</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-stack-sm">
+<div class="chart-bar w-full bg-secondary rounded-t-lg" style="height: 90%;"></div>
+<span class="text-label-md font-label-md text-on-surface-variant">Mar</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-stack-sm">
+<div class="chart-bar w-full bg-primary/20 rounded-t-lg" style="height: 55%;"></div>
+<span class="text-label-md font-label-md text-on-surface-variant">Apr</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-stack-sm">
+<div class="chart-bar w-full bg-primary/20 rounded-t-lg" style="height: 75%;"></div>
+<span class="text-label-md font-label-md text-on-surface-variant">May</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-stack-sm">
+<div class="chart-bar w-full bg-primary rounded-t-lg" style="height: 85%;"></div>
+<span class="text-label-md font-label-md text-on-surface-variant">Jun</span>
+</div>
+</div>
+</div>
+<!-- Recent Activity / High Priority -->
+<div class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm h-full">
+<h4 class="font-headline-md text-headline-md text-on-surface mb-stack-lg">Priority Actions</h4>
+<div class="flex flex-col gap-stack-lg">
+<div class="flex gap-stack-md items-start border-b border-outline-variant pb-stack-md">
+<div class="p-base bg-error-container text-error rounded-full">
+<span class="material-symbols-outlined text-sm" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Only 2 slots left!</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Kasol Music Festival (Jun 12)</p>
+<a class="text-primary font-label-md text-label-md mt-base inline-block hover:underline" href="#">Manage Slots</a>
+</div>
+</div>
+<div class="flex gap-stack-md items-start border-b border-outline-variant pb-stack-md">
+<div class="p-base bg-surface-container-high text-on-surface-variant rounded-full">
+<span class="material-symbols-outlined text-sm" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">New 5-star review</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">"Best trek experience ever!" - Rohit M.</p>
+<a class="text-primary font-label-md text-label-md mt-base inline-block hover:underline" href="#">Reply</a>
+</div>
+</div>
+<div class="flex gap-stack-md items-start">
+<div class="p-base bg-primary-container text-on-primary-container rounded-full">
+<span class="material-symbols-outlined text-sm" data-icon="receipt_long">receipt_long</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Payment Processed</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">₹1,45,000 for May Departures</p>
+<a class="text-primary font-label-md text-label-md mt-base inline-block hover:underline" href="#">View Invoice</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Active Departures Table Section -->
+<section class="mt-section-gap">
+<div class="flex justify-between items-center mb-stack-lg">
+<h4 class="font-headline-md text-headline-md text-on-surface">Active Departures</h4>
+<button class="text-primary font-label-md text-label-md flex items-center gap-stack-sm hover:underline">
+                    View All <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="p-stack-lg font-label-md text-label-md text-on-surface-variant">Departure Detail</th>
+<th class="p-stack-lg font-label-md text-label-md text-on-surface-variant">Date</th>
+<th class="p-stack-lg font-label-md text-label-md text-on-surface-variant">Status</th>
+<th class="p-stack-lg font-label-md text-label-md text-on-surface-variant">Sold</th>
+<th class="p-stack-lg font-label-md text-label-md text-on-surface-variant">Revenue</th>
+<th class="p-stack-lg font-label-md text-label-md text-on-surface-variant">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface transition-colors">
+<td class="p-stack-lg">
+<div class="flex items-center gap-stack-md">
+<img alt="Trip Thumbnail" class="w-12 h-12 rounded-lg object-cover" data-alt="A cinematic, low-angle shot of snow-capped Himalayan peaks under a clear blue sky during a bright sunny morning. In the foreground, colorful Buddhist prayer flags flutter in the wind, adding a touch of vibrant culture to the pristine wilderness. The image evokes a sense of high-altitude adventure and professional travel organization, maintaining a clean and airy light-mode feel." src="https://lh3.googleusercontent.com/aida/AP1WRLt48DdoqGJCuz9vFTKhZo3ExNF2ORCfo08tHHk37iPSHrvUGu6dUS3ESy1Y2ab6_b7-xx_21XrRdHyywyPVeOONCZhx-CyNgXHjaSvJhrESZi23pGtTdyVpSgLc4FXgrn1gQ7N8i1nDrR4ZWSsflhXsLgWh015KySPgjaHlf3_q3v9OUbv2IFybB-Ni1s3aXeyxyJLRm_9SLq60MZ_KTnPOURKLd8SkqvESxiyENwk9uBaN7ZR0qSjhquY"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Hampta Pass Trek</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: HP-2024-001</p>
+</div>
+</div>
+</td>
+<td class="p-stack-lg font-body-md text-body-md text-on-surface">15 Jun, 2024</td>
+<td class="p-stack-lg">
+<span class="px-base py-1 bg-green-100 text-green-800 text-xs font-bold rounded-full uppercase tracking-wider">Confirmed</span>
+</td>
+<td class="p-stack-lg">
+<div class="w-full bg-surface-variant rounded-full h-1.5 max-w-[100px] mb-1">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 85%"></div>
+</div>
+<span class="text-xs font-label-md">17/20 Seats</span>
+</td>
+<td class="p-stack-lg font-label-md text-label-md text-on-surface">₹2,55,000</td>
+<td class="p-stack-lg">
+<button class="text-primary hover:text-secondary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface transition-colors">
+<td class="p-stack-lg">
+<div class="flex items-center gap-stack-md">
+<img alt="Trip Thumbnail" class="w-12 h-12 rounded-lg object-cover" data-alt="A wide-angle, majestic view of the Taj Mahal in Agra, India, captured during the soft, golden light of sunrise. The white marble monument reflects beautifully in the central reflecting pool, surrounded by lush green gardens. The scene is tranquil, professional, and captures the high-trust, premium essence of Indian cultural tourism within a modern marketplace layout." src="https://lh3.googleusercontent.com/aida/AP1WRLtdam13FuPinOKc5liPT8_YFev7YdfcpWs432dp0TEjVA9afz1N80R77FqUVHtbUjtX1vXNbpInT2qc9Bjvb0n5raV_tsF7hvDI69X3jDUygl1QijVOOJQToxvS3RpdsObDSq22faxvAoh31uiqxRjeKSuh6cxiDpJ3LrZWg032gg3AthjKxVJ7IPTpO0SMGGUckYV66T6Hx-yhQ3UPzhppcWlhYOKJLQQ1adC3VCMdaX2SiHHjmG2PFg"/>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Golden Triangle Luxury Tour</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ID: GT-2024-042</p>
+</div>
+</div>
+</td>
+<td class="p-stack-lg font-body-md text-body-md text-on-surface">22 Jun, 2024</td>
+<td class="p-stack-lg">
+<span class="px-base py-1 bg-orange-100 text-orange-800 text-xs font-bold rounded-full uppercase tracking-wider">Selling Fast</span>
+</td>
+<td class="p-stack-lg">
+<div class="w-full bg-surface-variant rounded-full h-1.5 max-w-[100px] mb-1">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 95%"></div>
+</div>
+<span class="text-xs font-label-md">11/12 Seats</span>
+</td>
+<td class="p-stack-lg font-label-md text-label-md text-on-surface">₹5,40,000</td>
+<td class="p-stack-lg">
+<button class="text-primary hover:text-secondary-container transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+<!-- Footer Suppression Logic: Suppressed for Dashboard/Transactional focus -->
+<script>
+        // Micro-interactions for chart bars
+        window.addEventListener('load', () => {
+            const bars = document.querySelectorAll('.chart-bar');
+            bars.forEach(bar => {
+                const finalHeight = bar.style.height;
+                bar.style.height = '0px';
+                setTimeout(() => {
+                    bar.style.height = finalHeight;
+                }, 100);
+            });
+        });
+
+        // Toggle Active State logic for navigation (Simulated for this page)
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                navLinks.forEach(l => {
+                    l.classList.remove('bg-secondary-container', 'text-on-secondary-container', 'scale-95');
+                    l.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+                });
+                link.classList.add('bg-secondary-container', 'text-on-secondary-container', 'scale-95');
+                link.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+            });
+        });
+    </script>
+</body></html>

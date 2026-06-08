@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Add Departure | Google A Trip</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e2e2e9",
+                    "surface-container": "#eeedf4",
+                    "surface-container-low": "#f4f3fa",
+                    "outline-variant": "#c4c6d3",
+                    "on-surface-variant": "#434651",
+                    "tertiary-fixed": "#ffdbcf",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#fd5900",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#1a1b20",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#1a1b20",
+                    "inverse-surface": "#2f3036",
+                    "on-secondary-fixed": "#380d00",
+                    "background": "#faf8ff",
+                    "on-tertiary-fixed": "#380d00",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "tertiary": "#451200",
+                    "secondary-fixed-dim": "#ffb59a",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#001945",
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#7b2e0d",
+                    "on-secondary-fixed-variant": "#802900",
+                    "outline": "#747782",
+                    "primary-fixed-dim": "#b0c6ff",
+                    "on-secondary-container": "#501600",
+                    "surface": "#faf8ff",
+                    "primary": "#002155",
+                    "on-tertiary-container": "#ef875e",
+                    "primary-container": "#003580",
+                    "surface-container-highest": "#e2e2e9",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#b0c6ff",
+                    "secondary-fixed": "#ffdbcf",
+                    "primary-fixed": "#d9e2ff",
+                    "surface-tint": "#375ca8",
+                    "on-primary-fixed-variant": "#1a438e",
+                    "on-primary-container": "#7fa1f2",
+                    "inverse-on-surface": "#f1f0f7",
+                    "secondary": "#a83900",
+                    "surface-dim": "#dad9e0",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e8e7ee",
+                    "tertiary-container": "#692101"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "stack-sm": "4px",
+                    "stack-md": "12px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "section-gap": "64px",
+                    "margin-mobile": "16px",
+                    "stack-lg": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "price-display": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                    "price-display": ["24px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Custom focus styles for modern inputs */
+        input:focus, textarea:focus, select:focus {
+            outline: none !important;
+            border-color: #002155 !important;
+            box-shadow: 0 0 0 2px rgba(0, 33, 85, 0.1) !important;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex">
+<!-- SideNavBar Anchor -->
+<aside class="hidden md:flex flex-col h-screen left-0 w-64 bg-surface-container dark:bg-inverse-surface shadow-sm sticky top-0 flex-shrink-0 p-stack-lg gap-stack-md border-r border-outline-variant">
+<div class="mb-stack-lg">
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">Travel Hub</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Manage departures</p>
+</div>
+<nav class="flex flex-col gap-base flex-grow">
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-stack-md py-base hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-base bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg px-stack-md py-base shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="event_available" style="font-variation-settings: 'FILL' 1;">event_available</span>
+<span class="font-label-md text-label-md">Bookings</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-stack-md py-base hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md text-label-md">Inventory</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-stack-md py-base hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-label-md text-label-md">Payments</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-stack-md py-base hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<button class="mt-auto bg-primary text-on-primary font-label-md text-label-md py-stack-md rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-md">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+            Create Trip
+        </button>
+</aside>
+<main class="flex-grow w-full max-w-5xl mx-auto px-gutter py-section-gap">
+<!-- Header Section -->
+<header class="mb-stack-lg flex flex-col md:flex-row md:items-end justify-between gap-stack-md">
+<div>
+<nav class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="font-label-md text-label-md">Departures</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="font-label-md text-label-md text-primary">Add New Departure</span>
+</nav>
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg tracking-tight text-primary">Create New Departure</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Fill in the details below to launch a new group trip. All fields marked with an asterisk are required for publishing.</p>
+</div>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg items-start">
+<!-- Form Navigation (Anchor) -->
+<div class="lg:col-span-3 sticky top-gutter hidden lg:block">
+<ul class="flex flex-col gap-base border-l-2 border-surface-container-high">
+<li><a class="block pl-4 py-2 border-l-2 -ml-[2px] border-secondary font-label-md text-label-md text-secondary" href="#basic-info">Basic Information</a></li>
+<li><a class="block pl-4 py-2 border-l-2 -ml-[2px] border-transparent font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#logistics">Logistics &amp; Capacity</a></li>
+<li><a class="block pl-4 py-2 border-l-2 -ml-[2px] border-transparent font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#content">Inclusions &amp; Itinerary</a></li>
+<li><a class="block pl-4 py-2 border-l-2 -ml-[2px] border-transparent font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" href="#media">Media Assets</a></li>
+</ul>
+</div>
+<!-- Main Form Content -->
+<div class="lg:col-span-9 flex flex-col gap-stack-lg">
+<!-- Section 1: Basic Information -->
+<section class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm" id="basic-info">
+<div class="flex items-center gap-2 mb-stack-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="info">info</span>
+<h3 class="font-headline-md text-headline-md">Basic Information</h3>
+</div>
+<div class="grid grid-cols-1 gap-stack-md">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Trip Title *</label>
+<input class="p-stack-md border border-outline-variant rounded-lg font-body-md text-body-md bg-white" placeholder="e.g. Summer Exploration in the Swiss Alps" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Destination *</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="location_on">location_on</span>
+<input class="w-full pl-10 p-stack-md border border-outline-variant rounded-lg font-body-md text-body-md bg-white" placeholder="City, Country" type="text"/>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Base Price per Seat *</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-on-surface-variant">$</span>
+<input class="w-full pl-8 p-stack-md border border-outline-variant rounded-lg font-body-md text-body-md bg-white" placeholder="0.00" type="number"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Logistics -->
+<section class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm" id="logistics">
+<div class="flex items-center gap-2 mb-stack-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="event">event</span>
+<h3 class="font-headline-md text-headline-md">Logistics &amp; Capacity</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Departure Date</label>
+<input class="p-stack-md border border-outline-variant rounded-lg font-body-md text-body-md bg-white" type="date"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Total Seats Available</label>
+<input class="p-stack-md border border-outline-variant rounded-lg font-body-md text-body-md bg-white" placeholder="e.g. 25" type="number"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Pickup Point</label>
+<input class="p-stack-md border border-outline-variant rounded-lg font-body-md text-body-md bg-white" placeholder="e.g. Terminal 1, International Airport" type="text"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Transport Type</label>
+<select class="p-stack-md border border-outline-variant rounded-lg font-body-md text-body-md bg-white appearance-none">
+<option>Luxury Bus</option>
+<option>Private Van</option>
+<option>Train / Rail</option>
+<option>Flight Included</option>
+</select>
+</div>
+</div>
+</section>
+<!-- Section 3: Content & Itinerary -->
+<section class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm" id="content">
+<div class="flex items-center gap-2 mb-stack-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="description">description</span>
+<h3 class="font-headline-md text-headline-md">Itinerary &amp; Inclusions</h3>
+</div>
+<div class="flex flex-col gap-stack-md">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Hotel Details</label>
+<textarea class="p-stack-md border border-outline-variant rounded-lg font-body-md text-body-md bg-white" placeholder="Describe the accommodation standards..." rows="3"></textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Inclusions (What's in?)</label>
+<div class="p-2 border border-outline-variant rounded-lg bg-surface-container-low min-h-[100px] flex flex-wrap gap-2 content-start">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-sm flex items-center gap-1">Breakfast <span class="material-symbols-outlined text-xs cursor-pointer">close</span></span>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-sm flex items-center gap-1">Guided Tours <span class="material-symbols-outlined text-xs cursor-pointer">close</span></span>
+<button class="text-secondary font-label-md text-label-md flex items-center gap-1 px-3">+ Add Item</button>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface">Exclusions (What's out?)</label>
+<div class="p-2 border border-outline-variant rounded-lg bg-surface-container-low min-h-[100px] flex flex-wrap gap-2 content-start">
+<span class="bg-outline-variant text-on-surface-variant px-3 py-1 rounded-full text-sm flex items-center gap-1">Personal Shopping <span class="material-symbols-outlined text-xs cursor-pointer">close</span></span>
+<button class="text-secondary font-label-md text-label-md flex items-center gap-1 px-3">+ Add Item</button>
+</div>
+</div>
+</div>
+<div class="mt-4 border-t border-outline-variant pt-stack-lg">
+<div class="flex justify-between items-center mb-stack-md">
+<h4 class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant">Day-wise Itinerary</h4>
+<button class="text-primary font-label-md text-label-md flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined">add_circle</span> Add Day
+                                </button>
+</div>
+<div class="space-y-4">
+<div class="p-stack-md border border-outline-variant rounded-lg bg-white relative">
+<div class="flex items-center justify-between mb-2">
+<span class="font-bold text-primary">Day 01</span>
+<button class="text-error"><span class="material-symbols-outlined">delete</span></button>
+</div>
+<input class="w-full mb-2 p-2 border-b border-outline-variant focus:border-primary transition-colors bg-transparent font-headline-md" placeholder="Title for Day 01" type="text"/>
+<textarea class="w-full p-2 text-sm border-none focus:ring-0 bg-transparent" placeholder="Describe the activities..." rows="2"></textarea>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Media Assets -->
+<section class="bg-surface-container-lowest p-stack-lg rounded-xl border border-outline-variant shadow-sm" id="media">
+<div class="flex items-center gap-2 mb-stack-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="image">image</span>
+<h3 class="font-headline-md text-headline-md">Media Assets</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md">
+<!-- Uploader -->
+<div class="md:col-span-1 border-2 border-dashed border-outline-variant rounded-lg p-stack-lg flex flex-col items-center justify-center text-center hover:bg-surface-container-low transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant group-hover:text-primary transition-colors" data-icon="cloud_upload">cloud_upload</span>
+<p class="font-label-md text-label-md mt-2">Upload Images</p>
+<p class="text-[10px] text-on-surface-variant">JPG, PNG up to 10MB</p>
+</div>
+<!-- Preview 1 -->
+<div class="relative group rounded-lg overflow-hidden border border-outline-variant">
+<img class="w-full h-32 object-cover" data-alt="A breathtaking view of snow-capped mountain peaks reflecting in a crystal clear turquoise alpine lake at sunset. The lighting is golden and warm, casting long shadows and creating a peaceful, high-end travel aesthetic. The scene captures the majesty of nature in a professional photography style." src="https://lh3.googleusercontent.com/aida/AP1WRLt-yrXv_qGPrdj2mzmyJdXRpWPnuEu1eegDdPwCoCKw8WTKMFPmAv4AloSYpJY5T9_I1Dw3FKgM94wd_Rt8Fn42_4cZxAmrWHS7Fes3_G9AgJlW6DBuum2TW6c-Q2h7TCYGzCXkj-XMhOXKgIMQpwsjpOVkoo81W5ABLhJXrc5zHbTIWFiiazTz5kWfMvMxIkn9qTz3sNZzzMEoDYsbDQgidHfb0CNx1SpUghP4ADyrHLqGHcKzlXUzK2s"/>
+<div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="p-1 bg-white rounded-full text-error"><span class="material-symbols-outlined text-sm">delete</span></button>
+<button class="p-1 bg-white rounded-full text-primary"><span class="material-symbols-outlined text-sm">visibility</span></button>
+</div>
+<span class="absolute top-1 left-1 bg-primary text-white text-[10px] px-2 py-0.5 rounded shadow">Main Image</span>
+</div>
+<!-- Preview 2 (Empty state slot) -->
+<div class="border border-outline-variant rounded-lg bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant" data-icon="add_a_photo">add_a_photo</span>
+</div>
+</div>
+</section>
+<!-- Action Bar -->
+<div class="flex flex-col md:flex-row justify-end items-center gap-stack-md mt-stack-lg pt-stack-lg border-t border-outline-variant">
+<p class="font-body-sm text-body-sm text-on-surface-variant italic mr-auto">Your progress is automatically saved as a draft.</p>
+<button class="w-full md:w-auto px-stack-lg py-stack-md border-2 border-primary text-primary rounded-lg font-label-md text-label-md hover:bg-primary-container/10 transition-colors">
+                        Save as Draft
+                    </button>
+<button class="w-full md:w-auto px-stack-lg py-stack-md bg-secondary text-on-secondary rounded-lg font-label-md text-label-md shadow-lg hover:scale-[1.02] transition-transform flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+                        Publish Departure
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Anchor -->
+<footer class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-highest border-t border-outline-variant z-50 px-gutter py-stack-md flex justify-between items-center">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-label-md">Dash</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-secondary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="text-[10px] font-label-md">Create</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="text-[10px] font-label-md">Trips</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-label-md">Settings</span>
+</a>
+</footer>
+<script>
+        // Simple scroll spy for form navigation
+        window.addEventListener('scroll', () => {
+            const sections = ['basic-info', 'logistics', 'content', 'media'];
+            const navLinks = document.querySelectorAll('.lg\\:col-span-3 a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const sectionTop = element.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section;
+                    }
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-secondary', 'border-secondary');
+                link.classList.add('text-on-surface-variant', 'border-transparent');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.remove('text-on-surface-variant', 'border-transparent');
+                    link.classList.add('text-secondary', 'border-secondary');
+                }
+            });
+        });
+
+        // Prevent default form behavior for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if(btn.type !== 'submit') e.preventDefault();
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e2e9; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e2e2e9",
+                    "surface-container": "#eeedf4",
+                    "surface-container-low": "#f4f3fa",
+                    "outline-variant": "#c4c6d3",
+                    "on-surface-variant": "#434651",
+                    "tertiary-fixed": "#ffdbcf",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#fd5900",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#1a1b20",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#1a1b20",
+                    "inverse-surface": "#2f3036",
+                    "on-secondary-fixed": "#380d00",
+                    "background": "#faf8ff",
+                    "on-tertiary-fixed": "#380d00",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "tertiary": "#451200",
+                    "secondary-fixed-dim": "#ffb59a",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed": "#001945",
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#7b2e0d",
+                    "on-secondary-fixed-variant": "#802900",
+                    "outline": "#747782",
+                    "primary-fixed-dim": "#b0c6ff",
+                    "on-secondary-container": "#501600",
+                    "surface": "#faf8ff",
+                    "primary": "#002155",
+                    "on-tertiary-container": "#ef875e",
+                    "primary-container": "#003580",
+                    "surface-container-highest": "#e2e2e9",
+                    "on-error-container": "#93000a",
+                    "inverse-primary": "#b0c6ff",
+                    "secondary-fixed": "#ffdbcf",
+                    "primary-fixed": "#d9e2ff",
+                    "surface-tint": "#375ca8",
+                    "on-primary-fixed-variant": "#1a438e",
+                    "on-primary-container": "#7fa1f2",
+                    "inverse-on-surface": "#f1f0f7",
+                    "secondary": "#a83900",
+                    "surface-dim": "#dad9e0",
+                    "error": "#ba1a1a",
+                    "on-error": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e8e7ee",
+                    "tertiary-container": "#692101"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1280px",
+                    "stack-sm": "4px",
+                    "stack-md": "12px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "section-gap": "64px",
+                    "margin-mobile": "16px",
+                    "stack-lg": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "price-display": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg-mobile": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                    "price-display": ["24px", {"lineHeight": "24px", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="bg-surface border-b border-outline-variant sticky top-0 z-50 shadow-sm">
+<div class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto py-stack-md">
+<div class="flex items-center gap-stack-lg">
+<h1 class="text-headline-md font-headline-md font-bold text-primary">Google A Trip</h1>
+<nav class="hidden md:flex items-center gap-stack-lg">
+<a class="text-primary border-b-2 border-primary pb-1 font-label-md text-label-md transition-colors duration-200" href="#">Trips</a>
+<a class="text-on-surface-variant hover:text-secondary font-label-md text-label-md transition-colors duration-200" href="#">Supplier Portal</a>
+</nav>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="hidden md:block text-on-surface font-label-md text-label-md px-stack-md py-base hover:bg-surface-container-high rounded-lg transition-all">Login</button>
+<button class="bg-secondary-container text-on-secondary-container font-label-md text-label-md px-stack-lg py-base rounded-lg hover:opacity-80 transition-opacity">Signup</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-gutter py-stack-lg flex flex-col md:flex-row gap-stack-lg">
+<!-- Sidebar Filter Section -->
+<aside class="w-full md:w-64 flex-shrink-0 space-y-stack-lg">
+<div class="bg-surface-container-low p-stack-lg rounded-xl border border-outline-variant">
+<div class="flex items-center justify-between mb-stack-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Filters</h2>
+<button class="text-primary font-label-md text-label-md hover:underline">Clear all</button>
+</div>
+<!-- Price Range -->
+<div class="mb-stack-lg">
+<p class="font-label-md text-label-md text-on-surface-variant mb-stack-sm">Price Range</p>
+<input class="w-full accent-secondary" max="100000" min="5000" step="1000" type="range"/>
+<div class="flex justify-between text-body-sm font-body-sm text-on-surface-variant mt-1">
+<span>₹5,000</span>
+<span>₹100,000+</span>
+</div>
+</div>
+<!-- Duration -->
+<div class="mb-stack-lg">
+<p class="font-label-md text-label-md text-on-surface-variant mb-base">Duration</p>
+<div class="space-y-base">
+<label class="flex items-center gap-base cursor-pointer">
+<input class="rounded text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-md text-body-md">1-3 Days</span>
+</label>
+<label class="flex items-center gap-base cursor-pointer">
+<input checked="" class="rounded text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-md text-body-md">4-6 Days</span>
+</label>
+<label class="flex items-center gap-base cursor-pointer">
+<input class="rounded text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-md text-body-md">7+ Days</span>
+</label>
+</div>
+</div>
+<!-- Departure Month -->
+<div class="mb-stack-lg">
+<p class="font-label-md text-label-md text-on-surface-variant mb-base">Departure Month</p>
+<select class="w-full bg-surface-container-lowest border-outline-variant rounded-lg font-body-md text-body-md p-2 focus:border-primary focus:ring-1 focus:ring-primary">
+<option>Any Month</option>
+<option>October 2024</option>
+<option>November 2024</option>
+<option>December 2024</option>
+</select>
+</div>
+<!-- Ratings -->
+<div class="mb-stack-lg">
+<p class="font-label-md text-label-md text-on-surface-variant mb-base">Minimum Rating</p>
+<div class="flex gap-base">
+<button class="flex-1 py-base border border-outline-variant rounded-lg font-label-md text-label-md hover:border-secondary transition-colors">3+</button>
+<button class="flex-1 py-base border-2 border-secondary bg-secondary-fixed text-on-secondary-fixed rounded-lg font-label-md text-label-md">4+</button>
+<button class="flex-1 py-base border border-outline-variant rounded-lg font-label-md text-label-md hover:border-secondary transition-colors">4.5+</button>
+</div>
+</div>
+<!-- Supplier -->
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant mb-base">Suppliers</p>
+<div class="space-y-base">
+<label class="flex items-center gap-base cursor-pointer">
+<input class="rounded text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-md text-body-md">Global Treks</span>
+</label>
+<label class="flex items-center gap-base cursor-pointer">
+<input class="rounded text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-md text-body-md">Elite Getaways</span>
+</label>
+<label class="flex items-center gap-base cursor-pointer">
+<input class="rounded text-secondary focus:ring-secondary" type="checkbox"/>
+<span class="font-body-md text-body-md">Nomad Journey</span>
+</label>
+</div>
+</div>
+</div>
+</aside>
+<!-- Search Results Area -->
+<section class="flex-1">
+<!-- Sort Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-stack-lg gap-stack-md">
+<p class="font-headline-md text-headline-md">Showing 42 Results for <span class="text-primary italic">"Himalayan Treks"</span></p>
+<div class="flex items-center gap-stack-md">
+<span class="font-label-md text-label-md text-on-surface-variant">Sort by:</span>
+<div class="flex bg-surface-container rounded-lg p-1">
+<button class="px-stack-md py-base font-label-md text-label-md bg-surface-container-lowest shadow-sm rounded-md text-primary">Soonest</button>
+<button class="px-stack-md py-base font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Price (Low)</button>
+<button class="px-stack-md py-base font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Price (High)</button>
+</div>
+</div>
+</div>
+<!-- Grid of Tour Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-lg mb-section-gap">
+<!-- Card 1 -->
+<article class="bg-surface rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all group">
+<div class="relative h-48">
+<img alt="Himalayan Base Camp" class="w-full h-full object-cover" data-alt="A breathtaking panoramic view of the snow-capped Himalayan peaks under a clear azure sky. The sunlight glints off the crisp white glaciers, creating a sense of awe-inspiring scale and serene adventure. Foreground features a winding mountain path with sparse alpine vegetation, all rendered in a clean, professional travel photography style with high contrast and vibrant natural colors." src="https://lh3.googleusercontent.com/aida/AP1WRLsz_-npRbxHOTW7yaf0_S2ETmhKt93NH3JFEpR33C-5IeKaYXcRLVnhZZXkWdGBQJ-Aqao-XiZCYjArZ4ipcMV-2nmrQ6OP7AuRI2yhB-XqjlbK_GcUgJwI468ThZSNUBOFc_uLwjlBEaCEOeEfKc1cKuaOCRM0YqKFDlYKIVXAKniAYiJ31Lz-ysPci4c1Bw3f8ozjAAGa0jw-0IyaSr0vY6qnpKJEHUb4kOcrWBkp5I4zP24Pn-xg4mg"/>
+<div class="absolute top-base left-base bg-secondary-container text-on-secondary-container px-stack-md py-stack-sm rounded-full font-label-md text-label-md">Trending</div>
+<button class="absolute top-base right-base w-8 h-8 flex items-center justify-center bg-white/80 rounded-full text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+</div>
+<div class="p-stack-md flex flex-col gap-base">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight group-hover:text-primary transition-colors">Everest Base Camp Trek</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.5</span>
+</div>
+</div>
+<div class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-body-sm text-body-sm">12D/11N</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="font-body-sm text-body-sm">Starts 15 Oct</span>
+</div>
+<div class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">group</span>
+<span class="font-label-md text-label-md text-error">Only 4 seats left</span>
+</div>
+<div class="mt-stack-md flex items-center justify-between pt-stack-md border-t border-outline-variant">
+<div>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Starting from</p>
+<p class="text-price-display font-price-display text-primary">₹65,999</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-stack-lg py-base rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Book Now</button>
+</div>
+</div>
+</article>
+<!-- Card 2 -->
+<article class="bg-surface rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all group">
+<div class="relative h-48">
+<img alt="Shimla Summer Retreat" class="w-full h-full object-cover" data-alt="A picturesque view of colonial-style architecture in Shimla nestled against a backdrop of lush green pine forests and misty mountains. The lighting is soft and golden, characteristic of a late afternoon mountain glow. The scene captures a peaceful, premium resort atmosphere with clean lines and a professional architectural photography feel, using a palette of forest greens, stone greys, and warm sunset oranges." src="https://lh3.googleusercontent.com/aida/AP1WRLt11La0EXFRFHx2Rm4tZhBsZXTysVOTFfWNWKj0C9mN2HIL4qz_Plrs_lPJh_mYWs6NwercDbI86TIB1maP_qqOStwgLA0g7riG_pIGGDe1D6O5RebFAXDSyP76QGvPJdEOVzn8uJ9u3FfWEAm-7pIxy6e3DLgfyZrYFH36q-5OrB4joR-k7IgZw_3WpFtXi8JF3_bV6mU2wiE7663twtu5W5euGZSWNLRi5wixE-M5nAWkP9Bfw4cVHB8"/>
+<button class="absolute top-base right-base w-8 h-8 flex items-center justify-center bg-white/80 rounded-full text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+</div>
+<div class="p-stack-md flex flex-col gap-base">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight group-hover:text-primary transition-colors">Shimla Heritage Getaway</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.8</span>
+</div>
+</div>
+<div class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-body-sm text-body-sm">5D/4N</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="font-body-sm text-body-sm">Starts 22 Oct</span>
+</div>
+<div class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">group</span>
+<span class="font-label-md text-label-md text-on-surface-variant">12 seats left</span>
+</div>
+<div class="mt-stack-md flex items-center justify-between pt-stack-md border-t border-outline-variant">
+<div>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Starting from</p>
+<p class="text-price-display font-price-display text-primary">₹24,999</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-stack-lg py-base rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Book Now</button>
+</div>
+</div>
+</article>
+<!-- Card 3 -->
+<article class="bg-surface rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all group">
+<div class="relative h-48">
+<img alt="Valley of Flowers" class="w-full h-full object-cover" data-alt="An expansive, vivid landscape of the Valley of Flowers in full bloom, featuring a sea of alpine flowers in pinks, yellows, and purples against jagged grey mountain peaks. The lighting is high-key and bright, representing a crisp morning in the Himalayas. The overall mood is ethereal and pristine, with a modern digital landscape photography aesthetic that emphasizes clarity and natural brilliance." src="https://lh3.googleusercontent.com/aida/AP1WRLuP_4PyjaH0GrTFJE7WSCopYjajI_8DXQEag6M80e4YqXdiHsGNGRgu354yUoW4jdCcWW5sSUmUTy0gaqOVLuaPt9vC-TVoTkLRcfKKDvpgBfT68QDUWa8ofmpNru39C02F3vubsSnUPi5FPmlsQMwF6f4duEKuiON1jxfrBeqB7kPhMymBxL8tiATa1uH5zonxP5ig341MPRAyPOl37qsP852Cpd_KP7MSzDflU_itVLd-v6PTMCCqK2I"/>
+<div class="absolute top-base left-base bg-tertiary-fixed text-on-tertiary-fixed px-stack-md py-stack-sm rounded-full font-label-md text-label-md">Best Seller</div>
+<button class="absolute top-base right-base w-8 h-8 flex items-center justify-center bg-white/80 rounded-full text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+</div>
+<div class="p-stack-md flex flex-col gap-base">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight group-hover:text-primary transition-colors">Valley of Flowers Trek</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.7</span>
+</div>
+</div>
+<div class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-body-sm text-body-sm">6D/5N</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="font-body-sm text-body-sm">Starts 28 Oct</span>
+</div>
+<div class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">group</span>
+<span class="font-label-md text-label-md text-on-surface-variant">8 seats left</span>
+</div>
+<div class="mt-stack-md flex items-center justify-between pt-stack-md border-t border-outline-variant">
+<div>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Starting from</p>
+<p class="text-price-display font-price-display text-primary">₹32,500</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-stack-lg py-base rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Book Now</button>
+</div>
+</div>
+</article>
+<!-- Card 4 (Duplicate style for visual density) -->
+<article class="bg-surface rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all group">
+<div class="relative h-48">
+<img alt="Leh Ladakh Road Trip" class="w-full h-full object-cover" data-alt="A high-contrast landscape of the dramatic Karakoram mountain range under a deep indigo sky. A single winding asphalt road cuts through the arid, golden-brown desert plains, leading toward towering snow-dusted summits. The lighting is sharp and cinematic, highlighting the rugged textures of the mountain faces. The overall aesthetic is one of epic, professional-grade travel documentary filmmaking, evoking adventure and solitude." src="https://lh3.googleusercontent.com/aida/AP1WRLuy0I9eOMH4GQwH59Zmtd4fYjbx6f-KuMzRZfn17aXEiuAFIplcGSQZ19T2Bsg5WyWE-g-lrHYP2SukpzPot1Na6rl5q5mQiEJZCbOFGCGL_Ob9wDh4bsDaW62vZa6y4IZ8yk5YuaS8ZNpFq5TK9v7HEB50aYYaMgH_TnLXWXVSMikwGS1-xZFMSzByNPQzBDy5Vcpr8_gMF8HZtK0k9dVUupPgH1shnvCS26Jvh6DyNyzkH8BcCKXaKAg"/>
+<button class="absolute top-base right-base w-8 h-8 flex items-center justify-center bg-white/80 rounded-full text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+</div>
+<div class="p-stack-md flex flex-col gap-base">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight group-hover:text-primary transition-colors">Ladakh Bike Expedition</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.9</span>
+</div>
+</div>
+<div class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-body-sm text-body-sm">10D/9N</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="font-body-sm text-body-sm">Starts 05 Nov</span>
+</div>
+<div class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">group</span>
+<span class="font-label-md text-label-md text-error">Only 2 seats left</span>
+</div>
+<div class="mt-stack-md flex items-center justify-between pt-stack-md border-t border-outline-variant">
+<div>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Starting from</p>
+<p class="text-price-display font-price-display text-primary">₹48,999</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-stack-lg py-base rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Book Now</button>
+</div>
+</div>
+</article>
+<!-- Card 5 -->
+<article class="bg-surface rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all group">
+<div class="relative h-48">
+<img alt="Rishikesh Adventure" class="w-full h-full object-cover" data-alt="A dynamic shot of the Ganges river flowing through the foothills of the Himalayas, with the famous suspension bridge spanning the water. The setting is bright and sunny, with turquoise water and lush green riverbanks. The lighting is vibrant and natural, creating a cheerful, active-outdoor mood. The photography style is modern and high-resolution, emphasizing the crisp water textures and the surrounding forest greenery." src="https://lh3.googleusercontent.com/aida/AP1WRLsvxwlk5VWowk8Nmg9vfNVbVUXWtOfp1EsCYRhytUioKUsdDF6O7hlAdrCl3G7UwzaQ1985E82wHrt-OlxMgleQesMOt3mSqmDaLHDyeeawDGv1W2BUI6buNeVB9PNCrsQSOBOhvYcGC3pYIeuiJ2BC6A5qIAacrcnKZBMpatC1Bpbq39skNaPDSXZDhQl2qvLjqQRlGTD11eUKMIgjDVFcDax7zyPILOOYUKyagvb4o-bYdhXLELWsU1U"/>
+<button class="absolute top-base right-base w-8 h-8 flex items-center justify-center bg-white/80 rounded-full text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+</div>
+<div class="p-stack-md flex flex-col gap-base">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight group-hover:text-primary transition-colors">Rishikesh Adventure Weekend</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.6</span>
+</div>
+</div>
+<div class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-body-sm text-body-sm">3D/2N</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="font-body-sm text-body-sm">Starts 18 Oct</span>
+</div>
+<div class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">group</span>
+<span class="font-label-md text-label-md text-on-surface-variant">25 seats left</span>
+</div>
+<div class="mt-stack-md flex items-center justify-between pt-stack-md border-t border-outline-variant">
+<div>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Starting from</p>
+<p class="text-price-display font-price-display text-primary">₹8,999</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-stack-lg py-base rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Book Now</button>
+</div>
+</div>
+</article>
+<!-- Card 6 -->
+<article class="bg-surface rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all group">
+<div class="relative h-48">
+<img alt="Manali Snow Tour" class="w-full h-full object-cover" data-alt="A charming winter scene of a luxury mountain lodge in Manali, covered in a blanket of fresh, pristine snow. The lighting is the soft, diffused blue-hour light of dusk, with warm golden lights glowing from the lodge's windows. The contrast between the cold blue snow and the warm interior lights creates a cozy, high-end mountain resort feel, captured in a crisp, modern professional photography style." src="https://lh3.googleusercontent.com/aida/AP1WRLt_knxfV2CqRY634klcWVm_GyDrcmwBFDGFGYoEH4o-VFosaH9gG8Mv6LQ8EKM9-5R6vYNZFo8I62BhLr6mC7_L45w-du8koNJydRFiOPXRa_rnHfR-PT6YexWW9hO2Fdsj-fcwvuV76QoulvqakdaJLV9j7cOKIJKKazfQeuJjT2QwF8ziPeeGK6P9r722BigKkuaAv1m3D1G334kZI8TSn3GUwJzRTRZ_uPZuW-0Khg4vrOKMDqSM2FE"/>
+<div class="absolute top-base left-base bg-primary-container text-on-primary-container px-stack-md py-stack-sm rounded-full font-label-md text-label-md">Limited</div>
+<button class="absolute top-base right-base w-8 h-8 flex items-center justify-center bg-white/80 rounded-full text-on-surface-variant hover:text-secondary transition-colors">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+</div>
+<div class="p-stack-md flex flex-col gap-base">
+<div class="flex justify-between items-start">
+<h3 class="font-headline-md text-headline-md text-on-surface leading-tight group-hover:text-primary transition-colors">Manali Winter Wonderland</h3>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md">4.4</span>
+</div>
+</div>
+<div class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">schedule</span>
+<span class="font-body-sm text-body-sm">4D/3N</span>
+<span class="w-1 h-1 bg-outline-variant rounded-full"></span>
+<span class="font-body-sm text-body-sm">Starts 01 Dec</span>
+</div>
+<div class="flex items-center gap-base text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">group</span>
+<span class="font-label-md text-label-md text-on-surface-variant">15 seats left</span>
+</div>
+<div class="mt-stack-md flex items-center justify-between pt-stack-md border-t border-outline-variant">
+<div>
+<p class="text-on-surface-variant font-body-sm text-body-sm">Starting from</p>
+<p class="text-price-display font-price-display text-primary">₹18,500</p>
+</div>
+<button class="bg-secondary-container text-on-secondary-container px-stack-lg py-base rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">Book Now</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<nav class="flex items-center justify-center gap-base pb-section-gap">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-label-md text-label-md">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-all">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-all">3</button>
+<span class="text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-all">8</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</section>
+</main>
+<!-- Footer Section -->
+<footer class="bg-surface-container-highest border-t border-outline-variant">
+<div class="w-full py-section-gap px-gutter max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-stack-lg">
+<div class="flex flex-col gap-stack-md">
+<h2 class="text-headline-md font-headline-md font-bold text-on-surface">Google A Trip</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Reliable, professional, and effortless group travel planning for the modern explorer.</p>
+<div class="flex items-center gap-stack-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">face_nod</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">language</span>
+</a>
+</div>
+</div>
+<div class="flex flex-col gap-stack-md">
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Quick Links</h3>
+<nav class="flex flex-col gap-base">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">About Us</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Contact</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">WhatsApp Support</a>
+</nav>
+</div>
+<div class="flex flex-col gap-stack-md">
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Legal</h3>
+<nav class="flex flex-col gap-base">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="#">Terms of Service</a>
+</nav>
+</div>
+<div class="flex flex-col gap-stack-md">
+<h3 class="font-label-md text-label-md text-on-surface uppercase tracking-wider">Newsletter</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Get the latest group departure alerts directly.</p>
+<div class="flex gap-base">
+<input class="flex-1 bg-surface-container-lowest border-outline-variant rounded-lg font-body-sm text-body-sm p-2" placeholder="Your email" type="email"/>
+<button class="bg-primary text-on-primary px-stack-md py-base rounded-lg hover:opacity-90 transition-opacity">Join</button>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-gutter py-stack-md border-t border-outline-variant text-center">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 Google A Trip. All rights reserved.</p>
+</div>
+</footer>
+<!-- Interactive Scripts for atmospheric micro-interactions -->
+<script>
+        document.querySelectorAll('article').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Price range display update logic
+        const rangeInput = document.querySelector('input[type="range"]');
+        if (rangeInput) {
+            rangeInput.addEventListener('input', (e) => {
+                const val = parseInt(e.target.value).toLocaleString();
+                console.log(`Filtering by price: ₹${val}`);
+            });
+        }
+    </script>
+</body></html>

@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Dashboard | Google A Trip</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf8ff;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e2e2e9",
+                        "surface-container": "#eeedf4",
+                        "surface-container-low": "#f4f3fa",
+                        "outline-variant": "#c4c6d3",
+                        "on-surface-variant": "#434651",
+                        "tertiary-fixed": "#ffdbcf",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#fd5900",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1b20",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1a1b20",
+                        "inverse-surface": "#2f3036",
+                        "on-secondary-fixed": "#380d00",
+                        "background": "#faf8ff",
+                        "on-tertiary-fixed": "#380d00",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "tertiary": "#451200",
+                        "secondary-fixed-dim": "#ffb59a",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001945",
+                        "surface-bright": "#faf8ff",
+                        "on-tertiary-fixed-variant": "#7b2e0d",
+                        "on-secondary-fixed-variant": "#802900",
+                        "outline": "#747782",
+                        "primary-fixed-dim": "#b0c6ff",
+                        "on-secondary-container": "#501600",
+                        "surface": "#faf8ff",
+                        "primary": "#002155",
+                        "on-tertiary-container": "#ef875e",
+                        "primary-container": "#003580",
+                        "surface-container-highest": "#e2e2e9",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b0c6ff",
+                        "secondary-fixed": "#ffdbcf",
+                        "primary-fixed": "#d9e2ff",
+                        "surface-tint": "#375ca8",
+                        "on-primary-fixed-variant": "#1a438e",
+                        "on-primary-container": "#7fa1f2",
+                        "inverse-on-surface": "#f1f0f7",
+                        "secondary": "#a83900",
+                        "surface-dim": "#dad9e0",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e8e7ee",
+                        "tertiary-container": "#692101"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-sm": "4px",
+                        "stack-md": "12px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "section-gap": "64px",
+                        "margin-mobile": "16px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "price-display": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                        "price-display": ["24px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar Component -->
+<aside class="hidden md:flex flex-col h-screen left-0 w-64 bg-surface-container dark:bg-inverse-surface shadow-sm sticky top-0">
+<div class="flex flex-col h-full p-stack-lg gap-stack-md">
+<!-- Brand Logo -->
+<div class="mb-stack-lg">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">Google A Trip</span>
+</div>
+<!-- Profile Overview (Custom for Dashboard) -->
+<div class="flex items-center gap-base mb-stack-lg">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a young male traveler in a clean, minimalist studio setting. Soft, cinematic lighting highlights his friendly expression, set against a blurred, bright modern office interior. The color palette is neutral and high-end, reflecting a premium corporate travel identity. Minimalist aesthetic with a clean white and soft grey background." src="https://lh3.googleusercontent.com/aida/AP1WRLtSxDnRrHusF1PKA9_7bX0AbL8NXf60lUMU7RHbvI_FQ4SLojZSaHvBPM3_3N89hW0M9R5GeAK3EIye7dDxrRYK2YgF37nZOeHfUXHZ1DPmGf8jRctmyG0p_nvhiSbQrX0RCobkJd3HcvYvK5a5kKcG5O6ENRAZSOXt4GGVMmXSAyz-1CeXptDnC3XdaZdeQ2ABhQ5l8VwD4zgpldRAihWA_79BL_z4hSi038jKkTxhr7AlJfoSiSTYQg"/>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Alex Rivera</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Platinum Member</p>
+</div>
+</div>
+<!-- Navigation Items -->
+<nav class="flex flex-col gap-base flex-grow">
+<a class="flex items-center gap-base bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-lg px-stack-md py-base transition-all scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-stack-md py-base hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="font-label-md text-label-md">My Bookings</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-stack-md py-base hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="font-label-md text-label-md">Vouchers</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-stack-md py-base hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant dark:text-surface-variant px-stack-md py-base hover:bg-surface-container-high dark:hover:bg-surface-variant transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<button class="mt-auto w-full py-stack-md bg-secondary text-on-secondary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity">
+                Create Trip
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-margin-mobile md:px-gutter py-stack-lg">
+<!-- Header -->
+<header class="mb-section-gap flex flex-col md:flex-row md:items-end justify-between gap-stack-md">
+<div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-base">Welcome back, Alex</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Here’s what’s happening with your travels.</p>
+</div>
+<!-- Quick Actions -->
+<div class="flex gap-stack-md">
+<button class="px-stack-lg py-stack-md bg-surface-container-high text-primary border border-outline-variant rounded-lg font-label-md text-label-md flex items-center gap-base hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">support_agent</span>
+                    WhatsApp Support
+                </button>
+</div>
+</header>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg mb-section-gap">
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-lg rounded-xl shadow-sm">
+<p class="font-label-md text-label-md text-on-surface-variant mb-base">Total Trips</p>
+<div class="flex items-baseline gap-base">
+<span class="font-display-lg text-primary">12</span>
+<span class="font-body-sm text-secondary">+2 this year</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-lg rounded-xl shadow-sm">
+<p class="font-label-md text-label-md text-on-surface-variant mb-base">Reward Points</p>
+<div class="flex items-baseline gap-base">
+<span class="font-display-lg text-primary">4,850</span>
+<span class="font-body-sm text-on-surface-variant">PTS</span>
+</div>
+</div>
+<div class="bg-primary-container p-stack-lg rounded-xl shadow-sm relative overflow-hidden group">
+<div class="relative z-10">
+<p class="font-label-md text-label-md text-on-primary-container opacity-80 mb-base">Next Departure</p>
+<p class="font-headline-md text-on-primary-container">Santorini Sunset Tour</p>
+<p class="font-body-sm text-on-primary-container opacity-90 mt-stack-sm">In 4 days • Jul 24, 2024</p>
+</div>
+<!-- Abstract visual element -->
+<div class="absolute -right-8 -bottom-8 w-32 h-32 bg-secondary-container rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity"></div>
+</div>
+</section>
+<!-- Bookings Section -->
+<section>
+<div class="flex items-center justify-between mb-stack-lg">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface">Active Bookings</h2>
+<div class="flex gap-base">
+<button class="px-stack-md py-base bg-surface-container-high rounded-full font-label-md text-label-md text-primary">All</button>
+<button class="px-stack-md py-base text-on-surface-variant font-label-md text-label-md hover:text-primary">Upcoming</button>
+</div>
+</div>
+<div class="space-y-stack-md">
+<!-- Booking Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow group">
+<div class="flex flex-col md:flex-row">
+<div class="w-full md:w-64 h-48 md:h-auto overflow-hidden">
+<img alt="Santorini" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A breathtaking view of Oia, Santorini, during the golden hour. The iconic white buildings with bright blue domes are bathed in warm, orange sunlight against a deep blue Aegean Sea. The atmosphere is serene and luxurious, capturing the essence of a premium Mediterranean getaway. High contrast, vibrant colors, and sharp architectural details characterize this professional travel photograph." src="https://lh3.googleusercontent.com/aida/AP1WRLvY3WK6bzWUgzpY9YrVkD1KshQXNZxj9zwq5-V0pzqtNwXJgR9IOkJnqsUYtiCx6FZvA2_4kyc1kcwvYgG8MQlv-nWATCTYFUaFtnq0IC7dGUqfaygxZIoeHCepfM3r53M3zIhRKqqGDgZy7SQm0otfAqDEg_Pj37lcsg5McYlVmatubFizS9-SpHdmd_y5dZpx_0k2UYrmtAXricPi_TbcpoofS2pHJSlRFeUEDVH7-OOYIj2vLOSKiEs"/>
+</div>
+<div class="flex-grow p-stack-lg flex flex-col justify-between">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-base">
+<div>
+<div class="flex items-center gap-base mb-stack-sm">
+<span class="bg-green-100 text-green-700 px-stack-md py-0.5 rounded-full text-xs font-bold uppercase tracking-wider">Confirmed</span>
+<span class="text-on-surface-variant text-body-sm font-label-md">Booking #GAT-88291</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Santorini Sunset &amp; Wine Tasting Tour</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm">calendar_today</span> Jul 24 - Jul 26, 2024 • 2 Adults
+                                    </p>
+</div>
+<div class="text-right">
+<p class="font-price-display text-price-display text-primary">$1,240.00</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fully Paid</p>
+</div>
+</div>
+<div class="mt-stack-lg pt-stack-lg border-t border-outline-variant flex flex-wrap gap-stack-md items-center justify-between">
+<div class="flex -space-x-2">
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="Traveler avatar" src="https://lh3.googleusercontent.com/aida/AP1WRLtN8YNag2ASr6k2bmZ0DWXx7Wt7H_cUevC2X-9uN5C-MHQnjJWMHtm1BlzwQ5elUBfqPCAxmuLgX50iYFMH1B6IkPEex4DD4t7zgeWXikgF_egadNvWqbdGXG-3v9FrWClWwKOm8rh7fKW2T996rYTt0JSTHN9W-VPLUlcrp0FlXwKPPlelTgXwmdMVs1JJvsSvnmbL74iT8hqxX51Yc7KSu5n8b0UkjmEPeXHCyqSEpOTrPVb-L96ggNc"/>
+<img class="w-8 h-8 rounded-full border-2 border-white object-cover" data-alt="Traveler avatar" src="https://lh3.googleusercontent.com/aida/AP1WRLv53dp7p4uODKUhgNGvlMqtQBE8bs6kHYo2eDP8CvEY__X5G3PHal8yZkaaQyFyenIE7omo_Opkt6VGpV3Nkeoay_h1Ced6ZzJ-UxjjWJCkybDzHw1IoXHTcWWFDhfX96lk-i3l7hmmidZzdVySRN52fHqfvrJfCmnwmPiBE4vnoJgsVchGfIlqNYQnYd233v7ovdCV5L5A5w41WGqxYBxbcMY1Qdz6YdEW59RlihQKWU9IcCfiipX3BWg"/>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-white flex items-center justify-center text-[10px] font-bold text-on-surface-variant">+2</div>
+</div>
+<div class="flex gap-stack-md">
+<button class="px-stack-lg py-stack-md bg-white border-2 border-primary text-primary rounded-lg font-label-md text-label-md hover:bg-primary hover:text-white transition-colors flex items-center gap-base">
+<span class="material-symbols-outlined">visibility</span>
+                                        View Details
+                                    </button>
+<button class="px-stack-lg py-stack-md bg-secondary text-on-secondary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center gap-base">
+<span class="material-symbols-outlined">download</span>
+                                        Download Voucher
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Booking Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:shadow-md transition-shadow group opacity-90 grayscale-[0.5]">
+<div class="flex flex-col md:flex-row">
+<div class="w-full md:w-64 h-48 md:h-auto overflow-hidden">
+<img alt="Venice" class="w-full h-full object-cover" data-alt="A cinematic, slightly desaturated view of a quiet canal in Venice, Italy. Ancient stone buildings with weathered shutters line the water, where a single gondola rests. The lighting is soft and overcast, creating a nostalgic, past-experience mood. The color palette emphasizes muted earth tones, stone greys, and deep teal waters, fitting for a completed trip entry in a modern UI." src="https://lh3.googleusercontent.com/aida/AP1WRLvvgi28LzTFflt5VEyTkJtheeoSpgesWBVh2ldF8tKp3_Z5rDjWh4sqNkcDo_r8P3h4wZhpV2rWqmsDO1XTqN7N1DjOFz72sCHT5pZpI9nyuJgMOi7wlejgt2V1oqFwD2PpJoIgcrXPn5lTy6F-s9QdItaJQV-1zePxzF5X2D9uUVNzZw1a1iyYGVsn6jk6wULmokA8apJQ-Qqt2Qr_rky6dqelnKCHvnDwMR0DSOCECJ3-W0ZjekQeIw"/>
+</div>
+<div class="flex-grow p-stack-lg flex flex-col justify-between">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-base">
+<div>
+<div class="flex items-center gap-base mb-stack-sm">
+<span class="bg-surface-variant text-on-surface-variant px-stack-md py-0.5 rounded-full text-xs font-bold uppercase tracking-wider">Completed</span>
+<span class="text-on-surface-variant text-body-sm font-label-md">Booking #GAT-44120</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Venice Grand Canal Private Tour</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm">history</span> Jun 12 - Jun 15, 2024 • 1 Adult
+                                    </p>
+</div>
+<div class="text-right">
+<p class="font-price-display text-price-display text-on-surface-variant">$850.00</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Archived</p>
+</div>
+</div>
+<div class="mt-stack-lg pt-stack-lg border-t border-outline-variant flex flex-wrap gap-stack-md items-center justify-between">
+<span class="font-body-sm text-on-surface-variant italic">Review submitted: 4.5 Stars</span>
+<div class="flex gap-stack-md">
+<button class="px-stack-lg py-stack-md bg-white border-2 border-outline-variant text-on-surface-variant rounded-lg font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center gap-base">
+<span class="material-symbols-outlined">receipt_long</span>
+                                        View Invoice
+                                    </button>
+<button class="px-stack-lg py-stack-md bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-opacity flex items-center gap-base">
+<span class="material-symbols-outlined">replay</span>
+                                        Book Again
+                                    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Past Activities Asymmetric Layout -->
+<section class="mt-section-gap">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-stack-lg">Upcoming Vouchers</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-stack-lg">
+<!-- Voucher Item -->
+<div class="bg-surface-container rounded-xl p-stack-md border-l-4 border-secondary flex flex-col gap-base">
+<span class="material-symbols-outlined text-secondary">airport_shuttle</span>
+<p class="font-label-md text-label-md text-primary">Airport Transfer</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Jul 24, 2024 • JTR Airport</p>
+<a class="text-secondary font-label-md text-label-md mt-auto hover:underline" href="#">Get PDF</a>
+</div>
+<!-- Voucher Item -->
+<div class="bg-surface-container rounded-xl p-stack-md border-l-4 border-secondary flex flex-col gap-base">
+<span class="material-symbols-outlined text-secondary">hotel</span>
+<p class="font-label-md text-label-md text-primary">Katikies Hotel</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Check-in: Jul 24, 2024</p>
+<a class="text-secondary font-label-md text-label-md mt-auto hover:underline" href="#">Get PDF</a>
+</div>
+<!-- Voucher Item -->
+<div class="bg-surface-container rounded-xl p-stack-md border-l-4 border-secondary flex flex-col gap-base">
+<span class="material-symbols-outlined text-secondary">restaurant</span>
+<p class="font-label-md text-label-md text-primary">Selene Dinner</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Jul 25, 2024 • 20:00</p>
+<a class="text-secondary font-label-md text-label-md mt-auto hover:underline" href="#">Get PDF</a>
+</div>
+<!-- Voucher Item -->
+<div class="bg-surface-container rounded-xl p-stack-md border-l-4 border-secondary flex flex-col gap-base">
+<span class="material-symbols-outlined text-secondary">sailing</span>
+<p class="font-label-md text-label-md text-primary">Catamaran Cruise</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Jul 26, 2024 • Port Ammoudi</p>
+<a class="text-secondary font-label-md text-label-md mt-auto hover:underline" href="#">Get PDF</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="md:hidden mt-section-gap w-full py-stack-lg px-margin-mobile bg-surface-container-highest border-t border-outline-variant">
+<div class="flex flex-col gap-stack-lg">
+<span class="text-headline-md font-headline-md font-bold text-on-surface">Google A Trip</span>
+<div class="grid grid-cols-2 gap-stack-md">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline" href="#">About Us</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline" href="#">Contact</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline" href="#">Privacy Policy</a>
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary underline" href="#">Terms of Service</a>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 Google A Trip. All rights reserved.</p>
+</div>
+</footer>
+<!-- Bottom Nav for Mobile -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface shadow-lg z-50 flex justify-around py-base border-t border-outline-variant">
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="text-[10px] font-bold">Dashboard</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">event_available</span>
+<span class="text-[10px]">Bookings</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">confirmation_number</span>
+<span class="text-[10px]">Vouchers</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px]">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for Download Buttons
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mousedown', function() {
+                this.style.transform = 'scale(0.97)';
+            });
+            button.addEventListener('mouseup', function() {
+                this.style.transform = 'scale(1)';
+            });
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simulating tab switching state
+        const navLinks = document.querySelectorAll('aside nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                navLinks.forEach(l => {
+                    l.classList.remove('bg-secondary-container', 'dark:bg-secondary', 'text-on-secondary-container', 'dark:text-on-secondary');
+                    l.classList.add('text-on-surface-variant', 'dark:text-surface-variant');
+                });
+                link.classList.add('bg-secondary-container', 'dark:bg-secondary', 'text-on-secondary-container', 'dark:text-on-secondary');
+                link.classList.remove('text-on-surface-variant', 'dark:text-surface-variant');
+            });
+        });
+    </script>
+</body></html>

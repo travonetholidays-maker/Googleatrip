@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Google A Trip | Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e2e9; border-radius: 10px; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e2e2e9",
+                        "surface-container": "#eeedf4",
+                        "surface-container-low": "#f4f3fa",
+                        "outline-variant": "#c4c6d3",
+                        "on-surface-variant": "#434651",
+                        "tertiary-fixed": "#ffdbcf",
+                        "error-container": "#ffdad6",
+                        "secondary-container": "#fd5900",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1b20",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#1a1b20",
+                        "inverse-surface": "#2f3036",
+                        "on-secondary-fixed": "#380d00",
+                        "background": "#faf8ff",
+                        "on-tertiary-fixed": "#380d00",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "tertiary": "#451200",
+                        "secondary-fixed-dim": "#ffb59a",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001945",
+                        "surface-bright": "#faf8ff",
+                        "on-tertiary-fixed-variant": "#7b2e0d",
+                        "on-secondary-fixed-variant": "#802900",
+                        "outline": "#747782",
+                        "primary-fixed-dim": "#b0c6ff",
+                        "on-secondary-container": "#501600",
+                        "surface": "#faf8ff",
+                        "primary": "#002155",
+                        "on-tertiary-container": "#ef875e",
+                        "primary-container": "#003580",
+                        "surface-container-highest": "#e2e2e9",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b0c6ff",
+                        "secondary-fixed": "#ffdbcf",
+                        "primary-fixed": "#d9e2ff",
+                        "surface-tint": "#375ca8",
+                        "on-primary-fixed-variant": "#1a438e",
+                        "on-primary-container": "#7fa1f2",
+                        "inverse-on-surface": "#f1f0f7",
+                        "secondary": "#a83900",
+                        "surface-dim": "#dad9e0",
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e8e7ee",
+                        "tertiary-container": "#692101"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "stack-sm": "4px",
+                        "stack-md": "12px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "section-gap": "64px",
+                        "margin-mobile": "16px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "price-display": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-lg-mobile": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                        "price-display": ["24px", {"lineHeight": "24px", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface selection:bg-secondary-container selection:text-on-secondary-container overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- SideNavBar Component -->
+<aside class="hidden md:flex flex-col h-full w-64 bg-surface-container border-r border-outline-variant p-stack-lg gap-stack-md transition-all">
+<div class="mb-stack-lg">
+<span class="text-headline-md font-headline-md font-bold text-primary">Travel Hub</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-70">Manage departures</p>
+</div>
+<nav class="flex-1 flex flex-col gap-base overflow-y-auto custom-scrollbar">
+<!-- Dashboard (Active) -->
+<a class="flex items-center gap-base bg-secondary-container text-on-secondary-container rounded-lg px-stack-md py-base transition-all scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant hover:bg-surface-container-high px-stack-md py-base rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">groups</span>
+<span class="font-label-md text-label-md">Suppliers</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant hover:bg-surface-container-high px-stack-md py-base rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">flight_takeoff</span>
+<span class="font-label-md text-label-md">Departures</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant hover:bg-surface-container-high px-stack-md py-base rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">event_available</span>
+<span class="font-label-md text-label-md">Bookings</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant hover:bg-surface-container-high px-stack-md py-base rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">bar_chart</span>
+<span class="font-label-md text-label-md">Reports</span>
+</a>
+<a class="flex items-center gap-base text-on-surface-variant hover:bg-surface-container-high px-stack-md py-base rounded-lg transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">person</span>
+<span class="font-label-md text-label-md">Users</span>
+</a>
+</nav>
+<div class="mt-auto pt-stack-md border-t border-outline-variant flex flex-col gap-stack-md">
+<a class="flex items-center gap-base text-on-surface-variant hover:bg-surface-container-high px-stack-md py-base rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+<div class="flex items-center gap-stack-sm px-stack-md">
+<img alt="User Profile" class="w-8 h-8 rounded-full border border-outline-variant object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLvhyG7gVvtzkNiuPEE-Z0jZl1NcGT5D9LxLifhGzh2gaVftQR_ALEXal2qWyYQzKm5OXfe4CO2-4UF0t-PSUrwulbBQo6hlOdM3MMcjJdN3ABZ0obGOeezUGLDrMVLk1_VAJ9m8efZ4XkrA_M46DrX2g6TMF4ZUTuq1hEUjKRleVPIDaWovDXakxwOToXiREkFqXSqYhdn-n_tz6Tv4x8Oa3mEOgj5AB2BTahHDn0H0vhIh73QeyJZ2hKw"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md leading-none">Admin User</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">Super Admin</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-y-auto custom-scrollbar bg-surface">
+<!-- TopNavBar (Simulated for Admin) -->
+<header class="sticky top-0 z-30 bg-surface border-b border-outline-variant w-full px-gutter py-stack-md flex justify-between items-center shadow-sm">
+<div class="flex items-center gap-stack-md">
+<button class="md:hidden p-stack-sm rounded-full hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Overview</h1>
+</div>
+<div class="flex items-center gap-stack-lg">
+<div class="hidden sm:flex items-center bg-surface-container px-stack-md py-stack-sm rounded-full border border-outline-variant w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm placeholder:text-on-surface-variant/50 w-full px-2" placeholder="Search platform..." type="text"/>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="p-2 rounded-full hover:bg-surface-container-high transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-secondary rounded-full"></span>
+</button>
+<button class="font-label-md text-label-md bg-primary text-on-primary px-stack-lg py-stack-sm rounded-lg hover:opacity-90 transition-opacity">
+                            Create Trip
+                        </button>
+</div>
+</div>
+</header>
+<div class="p-gutter max-w-container-max mx-auto w-full space-y-section-gap pb-20">
+<!-- Summary Cards Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+<!-- Revenue Card -->
+<div class="bg-surface-container-low p-stack-lg rounded-xl border border-outline-variant hover:shadow-md transition-all flex flex-col justify-between">
+<div class="flex justify-between items-start mb-stack-md">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Platform Revenue</p>
+<h2 class="font-headline-lg text-headline-lg text-primary">$4.2M</h2>
+</div>
+<div class="p-base bg-secondary-container/10 text-secondary-container rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-green-600 text-[16px]">trending_up</span>
+<span class="font-body-sm text-body-sm text-green-600">+12% vs last month</span>
+</div>
+</div>
+<!-- User Growth Card -->
+<div class="bg-surface-container-low p-stack-lg rounded-xl border border-outline-variant hover:shadow-md transition-all flex flex-col justify-between">
+<div class="flex justify-between items-start mb-stack-md">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Active Organizers</p>
+<h2 class="font-headline-lg text-headline-lg text-primary">1,284</h2>
+</div>
+<div class="p-base bg-primary-container/10 text-primary-container rounded-lg">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-green-600 text-[16px]">trending_up</span>
+<span class="font-body-sm text-body-sm text-green-600">+8.4% growth</span>
+</div>
+</div>
+<!-- Pending Approvals Card -->
+<div class="bg-surface-container-low p-stack-lg rounded-xl border border-outline-variant hover:shadow-md transition-all flex flex-col justify-between border-l-4 border-l-secondary">
+<div class="flex justify-between items-start mb-stack-md">
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant">Pending Approvals</p>
+<h2 class="font-headline-lg text-headline-lg text-secondary">42</h2>
+</div>
+<div class="p-base bg-secondary/10 text-secondary rounded-lg">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-[16px]">schedule</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">8 critical requests</span>
+</div>
+</div>
+</section>
+<!-- Approval Queue Section -->
+<section class="space-y-stack-lg">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-md text-headline-md">Approval Queue</h3>
+<div class="flex gap-base">
+<button class="px-stack-md py-1 border border-outline text-body-sm rounded-full hover:bg-surface-container transition-colors">Filter</button>
+<button class="px-stack-md py-1 border border-outline text-body-sm rounded-full hover:bg-surface-container transition-colors">Sort by Date</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-md text-on-surface-variant text-label-md uppercase tracking-wider">
+<th class="px-stack-lg py-stack-md">Supplier / Entity</th>
+<th class="px-stack-lg py-stack-md">Type</th>
+<th class="px-stack-lg py-stack-md">Submitted</th>
+<th class="px-stack-lg py-stack-md">Risk Score</th>
+<th class="px-stack-lg py-stack-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-md text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-stack-lg py-stack-lg">
+<div class="flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">landscape</span>
+</div>
+<div>
+<p class="font-bold">Alpine Escapes Ltd.</p>
+<p class="text-body-sm opacity-60">Switzerland • 24 Tours</p>
+</div>
+</div>
+</td>
+<td class="px-stack-lg py-stack-lg">
+<span class="px-stack-md py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-[12px]">Supplier Verification</span>
+</td>
+<td class="px-stack-lg py-stack-lg text-on-surface-variant">2 hours ago</td>
+<td class="px-stack-lg py-stack-lg">
+<div class="flex items-center gap-1 text-green-600">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span class="font-label-md text-label-md">Low</span>
+</div>
+</td>
+<td class="px-stack-lg py-stack-lg text-right">
+<div class="flex items-center justify-end gap-base opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors" title="Review Detail">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="p-2 text-green-600 hover:bg-green-50 rounded-full transition-colors" title="Approve">
+<span class="material-symbols-outlined">check_circle</span>
+</button>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-full transition-colors" title="Reject">
+<span class="material-symbols-outlined">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-stack-lg py-stack-lg">
+<div class="flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center overflow-hidden">
+<img alt="Resort" class="w-full h-full object-cover" data-alt="A detailed image of a high-end luxury resort logo featuring minimalist palm tree silhouettes against a golden sunset, representing a premium beach getaway brand. The style is clean, corporate modernism with high contrast and sharp lines to reflect professional trust and effortless luxury planning." src="https://lh3.googleusercontent.com/aida/AP1WRLtN7SdCXrk7itPEvLryLoCBv6J92qU4rv1M1Gjj0zOs31GtDqgYGslymi2ofvCI1e_dFafRotWjxdlxF4W0BCcGV4cK-I-ui3M9ZW4xpZW-kr3qiaxQrb8PYdRrNl1jynfkCGeAxQndkfZUJc2vo_NygkYEZf2V9QAsuEch-RvBLFs1uhz4q_Ju8otM2dYb_fLDK4D2uBOHKg9Rlxutz648chICjpvKJ1BqfPzsm98nZ7x_q3zFVSk0k0I"/>
+</div>
+<div>
+<p class="font-bold">7-Day Bali Retreat</p>
+<p class="text-body-sm opacity-60">Listing ID: #98221 • Tropical Oasis Inc.</p>
+</div>
+</div>
+</td>
+<td class="px-stack-lg py-stack-lg">
+<span class="px-stack-md py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-md text-[12px]">New Listing</span>
+</td>
+<td class="px-stack-lg py-stack-lg text-on-surface-variant">5 hours ago</td>
+<td class="px-stack-lg py-stack-lg">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span class="font-label-md text-label-md">Medium</span>
+</div>
+</td>
+<td class="px-stack-lg py-stack-lg text-right">
+<div class="flex items-center justify-end gap-base opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="p-2 text-green-600 hover:bg-green-50 rounded-full transition-colors">
+<span class="material-symbols-outlined">check_circle</span>
+</button>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-full transition-colors">
+<span class="material-symbols-outlined">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="px-stack-lg py-stack-lg">
+<div class="flex items-center gap-stack-md">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">directions_bus</span>
+</div>
+<div>
+<p class="font-bold">Euro-Pass Coaches</p>
+<p class="text-body-sm opacity-60">Germany • Fleet update</p>
+</div>
+</div>
+</td>
+<td class="px-stack-lg py-stack-lg">
+<span class="px-stack-md py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-[12px]">Documentation</span>
+</td>
+<td class="px-stack-lg py-stack-lg text-on-surface-variant">Yesterday</td>
+<td class="px-stack-lg py-stack-lg">
+<div class="flex items-center gap-1 text-green-600">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span class="font-label-md text-label-md">Low</span>
+</div>
+</td>
+<td class="px-stack-lg py-stack-lg text-right">
+<div class="flex items-center justify-end gap-base opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">visibility</span>
+</button>
+<button class="p-2 text-green-600 hover:bg-green-50 rounded-full transition-colors">
+<span class="material-symbols-outlined">check_circle</span>
+</button>
+<button class="p-2 text-error hover:bg-error-container/20 rounded-full transition-colors">
+<span class="material-symbols-outlined">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="p-stack-lg bg-surface-container-low border-t border-outline-variant flex justify-between items-center">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Showing 3 of 42 pending items</span>
+<div class="flex gap-stack-sm">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Section: Quick Stats & Activity -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-stack-lg">
+<!-- Growth Chart Placeholder -->
+<div class="bg-surface-container-low p-stack-lg rounded-xl border border-outline-variant space-y-stack-lg">
+<div class="flex justify-between items-center">
+<h4 class="font-headline-md text-headline-md">Revenue Growth</h4>
+<select class="bg-transparent border-none font-label-md text-label-md text-primary focus:ring-0">
+<option>Last 30 Days</option>
+<option>Last 6 Months</option>
+</select>
+</div>
+<div class="h-64 w-full flex items-end gap-2 px-2 pb-2 border-b border-l border-outline-variant">
+<div class="bg-primary/20 hover:bg-primary/40 transition-all rounded-t w-full h-[40%]" title="$1.2M"></div>
+<div class="bg-primary/20 hover:bg-primary/40 transition-all rounded-t w-full h-[60%]" title="$1.8M"></div>
+<div class="bg-primary/20 hover:bg-primary/40 transition-all rounded-t w-full h-[55%]" title="$1.6M"></div>
+<div class="bg-primary/20 hover:bg-primary/40 transition-all rounded-t w-full h-[75%]" title="$2.2M"></div>
+<div class="bg-primary/20 hover:bg-primary/40 transition-all rounded-t w-full h-[90%]" title="$2.8M"></div>
+<div class="bg-secondary/40 hover:bg-secondary/60 transition-all rounded-t w-full h-[100%]" title="$3.2M"></div>
+</div>
+<div class="flex justify-between px-2 font-body-sm text-body-sm text-on-surface-variant">
+<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span>
+</div>
+</div>
+<!-- Recent Activity -->
+<div class="bg-surface-container-low p-stack-lg rounded-xl border border-outline-variant space-y-stack-lg">
+<h4 class="font-headline-md text-headline-md">Recent Activity</h4>
+<div class="space-y-stack-lg">
+<div class="flex gap-stack-md">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-primary-container/20 flex items-center justify-center text-primary-container z-10 relative">
+<span class="material-symbols-outlined text-[16px]">person_add</span>
+</div>
+<div class="absolute top-8 left-1/2 w-[1px] h-full bg-outline-variant -translate-x-1/2"></div>
+</div>
+<div>
+<p class="font-body-md text-body-md"><strong>New Supplier:</strong> Island Hoppers Co. registered.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">15 mins ago</p>
+</div>
+</div>
+<div class="flex gap-stack-md">
+<div class="relative">
+<div class="w-8 h-8 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary-container z-10 relative">
+<span class="material-symbols-outlined text-[16px]">priority_high</span>
+</div>
+<div class="absolute top-8 left-1/2 w-[1px] h-full bg-outline-variant -translate-x-1/2"></div>
+</div>
+<div>
+<p class="font-body-md text-body-md"><strong>Alert:</strong> High demand detected for 'Swiss Alps' route.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">42 mins ago</p>
+</div>
+</div>
+<div class="flex gap-stack-md">
+<div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-700">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</div>
+<div>
+<p class="font-body-md text-body-md"><strong>Approved:</strong> Safari Adventures tour package.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2 hours ago</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Simple Footer Overlay -->
+<footer class="mt-auto bg-surface-container-highest border-t border-outline-variant py-stack-md px-gutter">
+<div class="flex justify-between items-center max-w-container-max mx-auto">
+<span class="font-body-sm text-body-sm text-on-surface-variant">© 2024 Google A Trip. Admin Control Center.</span>
+<div class="flex gap-stack-lg">
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">System Status</a>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">Documentation</a>
+</div>
+</div>
+</footer>
+</main>
+</div>
+<!-- Mobile FAB (Only visible on home/dashboard as per mandate) -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-secondary-container text-on-secondary-container rounded-full shadow-lg flex items-center justify-center transition-transform active:scale-95 z-50">
+<span class="material-symbols-outlined">add</span>
+</button>
+<script>
+        // Micro-interactions for rows
+        document.querySelectorAll('tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.cursor = 'pointer';
+            });
+        });
+
+        // Simple dashboard logic for simulation
+        const bars = document.querySelectorAll('.bg-primary\\/20');
+        bars.forEach(bar => {
+            bar.addEventListener('mouseenter', () => {
+                bar.classList.add('scale-y-105');
+            });
+            bar.addEventListener('mouseleave', () => {
+                bar.classList.remove('scale-y-105');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Google A Trip - Tour Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .itinerary-accordion[open] .expand-icon {
+            transform: rotate(180deg);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E2E8F0;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-variant": "#e2e2e9",
+                      "surface-container": "#eeedf4",
+                      "surface-container-low": "#f4f3fa",
+                      "outline-variant": "#c4c6d3",
+                      "on-surface-variant": "#434651",
+                      "tertiary-fixed": "#ffdbcf",
+                      "error-container": "#ffdad6",
+                      "secondary-container": "#fd5900",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface": "#1a1b20",
+                      "on-tertiary": "#ffffff",
+                      "on-background": "#1a1b20",
+                      "inverse-surface": "#2f3036",
+                      "on-secondary-fixed": "#380d00",
+                      "background": "#faf8ff",
+                      "on-tertiary-fixed": "#380d00",
+                      "tertiary-fixed-dim": "#ffb59a",
+                      "tertiary": "#451200",
+                      "secondary-fixed-dim": "#ffb59a",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed": "#001945",
+                      "surface-bright": "#faf8ff",
+                      "on-tertiary-fixed-variant": "#7b2e0d",
+                      "on-secondary-fixed-variant": "#802900",
+                      "outline": "#747782",
+                      "primary-fixed-dim": "#b0c6ff",
+                      "on-secondary-container": "#501600",
+                      "surface": "#faf8ff",
+                      "primary": "#002155",
+                      "on-tertiary-container": "#ef875e",
+                      "primary-container": "#003580",
+                      "surface-container-highest": "#e2e2e9",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#b0c6ff",
+                      "secondary-fixed": "#ffdbcf",
+                      "primary-fixed": "#d9e2ff",
+                      "surface-tint": "#375ca8",
+                      "on-primary-fixed-variant": "#1a438e",
+                      "on-primary-container": "#7fa1f2",
+                      "inverse-on-surface": "#f1f0f7",
+                      "secondary": "#a83900",
+                      "surface-dim": "#dad9e0",
+                      "error": "#ba1a1a",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-container-high": "#e8e7ee",
+                      "tertiary-container": "#692101"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "stack-sm": "4px",
+                      "stack-md": "12px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "section-gap": "64px",
+                      "margin-mobile": "16px",
+                      "stack-lg": "24px"
+              },
+              "fontFamily": {
+                      "label-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "price-display": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "display-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "display-lg-mobile": ["Inter"]
+              },
+              "fontSize": {
+                      "label-md": ["14px", {"lineHeight": "16px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                      "price-display": ["24px", {"lineHeight": "24px", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline shadow-sm dark:shadow-none docked full-width top-0 sticky z-50">
+<nav class="flex justify-between items-center w-full px-gutter max-w-container-max mx-auto py-stack-md">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed">Google A Trip</div>
+<div class="hidden md:flex items-center gap-stack-lg">
+<a class="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 font-label-md text-label-md hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors duration-200" href="#">Trips</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant font-label-md text-label-md hover:text-secondary dark:hover:text-secondary-fixed-dim transition-colors duration-200" href="#">Supplier Portal</a>
+</div>
+<div class="flex items-center gap-base">
+<button class="px-stack-lg py-base font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Login</button>
+<button class="px-stack-lg py-base font-label-md text-label-md bg-secondary-container text-white rounded-lg shadow-sm hover:opacity-90 transition-opacity">Signup</button>
+</div>
+</nav>
+</header>
+<main class="max-w-container-max mx-auto px-gutter py-stack-lg">
+<!-- Header Info -->
+<div class="mb-stack-lg">
+<div class="flex flex-wrap items-center gap-base mb-stack-sm">
+<span class="bg-secondary-container text-white px-stack-md py-1 rounded-full font-label-md text-[12px] uppercase tracking-wider">Trending</span>
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md ml-1">4.9 (124 Reviews)</span>
+</div>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-display-lg text-primary mb-1">Enchanted Himachal: Shimla &amp; Manali Group Departure</h1>
+<p class="text-on-surface-variant font-body-md flex items-center gap-1">
+<span class="material-symbols-outlined">location_on</span> Shimla, Manali, Kasol • 6 Days, 5 Nights
+            </p>
+</div>
+<!-- Image Gallery Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-stack-md h-[400px] md:h-[600px] mb-section-gap overflow-hidden rounded-xl">
+<div class="md:col-span-2 md:row-span-2 relative group cursor-pointer overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A panoramic wide-angle photograph of the majestic snow-capped Himalayan peaks of Manali during a crisp winter morning. The rising sun casts a warm golden glow across the rugged ridges and deep evergreen valleys. The sky is a clear, vibrant blue, contrasting with the brilliant white snow. The lighting is bright and high-contrast, evoking a sense of adventure and serene natural beauty in a premium travel context." src="https://lh3.googleusercontent.com/aida/AP1WRLu5BA1mk7jTCOwOWtSqxmxzkACWDrRSoidxv4wACAcpLO661w-1_-zzhdFRSwSgeUHvR7pNlguxRvxSGIXkb7w__ybFlNaa5IJTpvf3tGRRTUh8U-f39zYa0eSI4FCaAzGRH_Q81zzf8h7rfHzLJudIsHV2cp6X9oX6iUNNQ4DqJUb7LpmVPiHaxl30-iYwK4iHJzHqEvlulcALPf3d_5mJTIts4yRNDgAVbVHrjPGl3g8KbxPSAvRkfA"/>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+</div>
+<div class="hidden md:block relative group cursor-pointer overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A cozy, high-end mountain resort balcony overlooking the lush pine forests of Shimla at sunset. The wooden architecture of the balcony features intricate carvings, and soft ambient lighting from lanterns creates a welcoming, luxury atmosphere. In the background, rolling hills are bathed in the purple and orange hues of twilight, emphasizing a professional and relaxing vacation vibe." src="https://lh3.googleusercontent.com/aida/AP1WRLs1CcXjXXWwOwNaF9ic4zeckir8jwqEh1GxiPv4LRhJjDBGxRiYDWIfT9u8qu1sgLNq-Gq8qkETYEyCHyNoyApTEpFQBC_h1qSIHFpxSa3X1tfhb8ftBPJB3Pp7D5y1csqnqjZ-PgEXu2qElZULrA0Fb8XrCpbOYZsLvYPhO9HqWoR4eVl0MZ2lwmtQ3vlK3lj0XoMIaNSmjtX2Wf7-C0JDfQw2Hmy0pKeuDSnS7axjo992s1CqtG9VL2I"/>
+</div>
+<div class="hidden md:block relative group cursor-pointer overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A vibrant street view of the Mall Road in Shimla during the evening, filled with historical colonial-style buildings and people enjoying the cool weather. The street lamps are lit, casting a warm yellow light on the pavement, while the surrounding mountains loom in the distance under a dusky sky. The scene is full of life and charm, reflecting a reliable and professional tourism experience." src="https://lh3.googleusercontent.com/aida/AP1WRLu_bw5C4UVUBsEKoR_tkrcahKNrgutxSzWc6xEXlMj359TChj5nVSV64s7y58hsfelFumpCLhkrRjx5yYuzTGE79QuUF8xYOUBzX1BTNjUzEmILQO6ajO8V8y3h0WER87-lUaeX42j7MjIAWUawL-_NXXZEo3Nlqx-OoMeKxx6qV5LhZTD_vA1B_V4A7Dz3OB1RHSInwsjyzA76ej28Aw5okR8-vd03tayLywa6HefyUVN966vswzeC1AI"/>
+</div>
+<div class="hidden md:block relative group cursor-pointer overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A close-up shot of a steaming bowl of traditional North Indian Thali served in a mountain cafe with a backdrop of the Beas River in Manali. The focus is on the colorful lentils, fresh rotis, and vibrant side dishes, emphasizing the authentic culinary experiences of the trip. The lighting is soft and natural, creating an effortless and inviting aesthetic for travelers." src="https://lh3.googleusercontent.com/aida/AP1WRLsh2y5OW4KhuX14cVCwWN4FYhFAY08Bkle0Cai2JvcjISuM5OXnNygv8wBd2jI9BQXjT2AdkG0Fh-bBS7WpfhwThaP8zjOxyX_25cnfVmKnmuwE5rBtGaCfqV-n7iiVZVqHc4FlYmbSVP8WHsi9noJCV9VF0eV0F0_XTLjgNaYLeFvY1PGcY9_OxeXQPFo1NMVGs6vmCGI6vW7fx-hYc2Gi39fn2IpHCNa9SXbPW1Nm1M7D7QkVy5H1kuQ"/>
+</div>
+<div class="hidden md:block relative group cursor-pointer overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A stunning aerial view of the Solang Valley in Manali, featuring paragliders drifting through the clear mountain air above lush green meadows. The perspective is expansive, showcasing the scale of the landscape and the thrill of outdoor activities. The aesthetic is clean and modern, with a high-key lighting style that suggests a world-class travel destination." src="https://lh3.googleusercontent.com/aida/AP1WRLtJ05lOxBHi9euMdsEe3AaQmGz1AWyPYMtEu4ve9-zlaWPKI_wsgTDDlYO_Zer0dCflUFqXh2UVIvrZ3LnXcBrfY7ksWH-tIWb58Sg5MvNop8JD67s8DOw91fEe0Hg-CDKkoz_K1XesRgv6IC3EPtzT9niCapEFGzbij3ax9EG1haHK6KH2-kF3E1mjfaKgeWYj_xtCFAO6KrtNIY1EtESu0a9XCbiTrgETTTg9CRYfjY5ou5hTV7LfmhE"/>
+<button class="absolute bottom-base right-base bg-white/90 px-stack-lg py-base rounded-lg font-label-md text-label-md text-primary flex items-center gap-2 shadow-lg hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-[18px]">grid_view</span> View All 24 Photos
+                </button>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-lg items-start">
+<!-- Left Content Area -->
+<div class="lg:col-span-2 space-y-section-gap">
+<!-- Tour Overview -->
+<section id="overview">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-stack-md">Tour Overview</h2>
+<p class="text-on-surface-variant font-body-lg mb-stack-lg leading-relaxed">
+                        Experience the ethereal beauty of Himachal Pradesh with our curated 6-day group departure. This journey takes you through the colonial charm of Shimla, the vibrant heart of Manali, and the serene riverside vibes of Kasol. Designed for both luxury seekers and adventure enthusiasts, our "Enchanted Himachal" tour ensures a seamless blend of comfort, culture, and majestic Himalayan vistas.
+                    </p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-stack-lg py-stack-lg border-y border-outline-variant">
+<div class="flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-secondary-container text-display-lg-mobile mb-base">hotel</span>
+<span class="font-label-md text-label-md">Luxury Stays</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-secondary-container text-display-lg-mobile mb-base">restaurant</span>
+<span class="font-label-md text-label-md">Meals Included</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-secondary-container text-display-lg-mobile mb-base">directions_car</span>
+<span class="font-label-md text-label-md">Pvt. Transport</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-secondary-container text-display-lg-mobile mb-base">support_agent</span>
+<span class="font-label-md text-label-md">24/7 Support</span>
+</div>
+</div>
+</section>
+<!-- Departure Dates Grid -->
+<section id="dates">
+<div class="flex justify-between items-end mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-primary">Available Departures</h2>
+<a class="text-primary font-label-md hover:underline" href="#">View Calendar</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-stack-md">
+<div class="border-2 border-secondary-container p-stack-lg rounded-xl bg-surface-container-low cursor-pointer">
+<div class="text-secondary-container font-label-md mb-base">NEXT TRIP</div>
+<div class="font-headline-md text-headline-md">12 Oct - 17 Oct</div>
+<div class="text-error font-label-md mt-base">Only 2 slots left!</div>
+</div>
+<div class="border border-outline-variant p-stack-lg rounded-xl hover:border-primary transition-colors cursor-pointer">
+<div class="text-on-surface-variant font-label-md mb-base">NOVEMBER</div>
+<div class="font-headline-md text-headline-md">05 Nov - 10 Nov</div>
+<div class="text-on-surface-variant font-label-md mt-base">Available</div>
+</div>
+<div class="border border-outline-variant p-stack-lg rounded-xl hover:border-primary transition-colors cursor-pointer">
+<div class="text-on-surface-variant font-label-md mb-base">DECEMBER</div>
+<div class="font-headline-md text-headline-md">22 Dec - 27 Dec</div>
+<div class="text-on-surface-variant font-label-md mt-base">Christmas Special</div>
+</div>
+</div>
+</section>
+<!-- Day-wise Itinerary -->
+<section id="itinerary">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-stack-lg">Detailed Itinerary</h2>
+<div class="space-y-base">
+<details class="itinerary-accordion group" open="">
+<summary class="flex items-center justify-between p-stack-lg bg-surface-container-low rounded-xl cursor-pointer list-none">
+<div class="flex items-center gap-stack-lg">
+<span class="flex items-center justify-center w-12 h-12 bg-primary text-white rounded-full font-bold">01</span>
+<div>
+<h3 class="font-headline-md text-headline-md">Arrival in Shimla &amp; Local Exploration</h3>
+<p class="text-on-surface-variant text-body-sm">Mall Road, Ridge, and Jakhu Temple</p>
+</div>
+</div>
+<span class="material-symbols-outlined expand-icon transition-transform">expand_more</span>
+</summary>
+<div class="px-stack-lg py-stack-lg border-x border-b border-outline-variant rounded-b-xl -mt-2 bg-white">
+<p class="text-body-md mb-stack-md">Upon your arrival at the Shimla bus station/railway station, our representative will transfer you to the hotel. After check-in and breakfast, head out for a delightful stroll along the historic Mall Road.</p>
+<ul class="space-y-base list-disc pl-stack-lg text-body-md text-on-surface-variant">
+<li>Evening tea at a colonial cafe overlooking the valley.</li>
+<li>Visit the Neo-Gothic Christ Church.</li>
+<li>Overnight stay at a 4-star boutique hotel.</li>
+</ul>
+</div>
+</details>
+<details class="itinerary-accordion group">
+<summary class="flex items-center justify-between p-stack-lg bg-surface-container-low rounded-xl cursor-pointer list-none">
+<div class="flex items-center gap-stack-lg">
+<span class="flex items-center justify-center w-12 h-12 bg-outline-variant text-on-surface-variant rounded-full font-bold group-open:bg-primary group-open:text-white transition-colors">02</span>
+<div>
+<h3 class="font-headline-md text-headline-md">Shimla to Manali via Kullu Valley</h3>
+<p class="text-on-surface-variant text-body-sm">Scenic drive through the mountains</p>
+</div>
+</div>
+<span class="material-symbols-outlined expand-icon transition-transform">expand_more</span>
+</summary>
+<div class="px-stack-lg py-stack-lg border-x border-b border-outline-variant rounded-b-xl -mt-2 bg-white">
+<p class="text-body-md">A long but scenic 7-hour drive takes you into the heart of the Beas Valley. We stop at Kullu for shawl shopping and river rafting (optional).</p>
+</div>
+</details>
+<details class="itinerary-accordion group">
+<summary class="flex items-center justify-between p-stack-lg bg-surface-container-low rounded-xl cursor-pointer list-none">
+<div class="flex items-center gap-stack-lg">
+<span class="flex items-center justify-center w-12 h-12 bg-outline-variant text-on-surface-variant rounded-full font-bold group-open:bg-primary group-open:text-white transition-colors">03</span>
+<div>
+<h3 class="font-headline-md text-headline-md">Solang Valley &amp; Rohtang Pass</h3>
+<p class="text-on-surface-variant text-body-sm">Adventure sports and snow activities</p>
+</div>
+</div>
+<span class="material-symbols-outlined expand-icon transition-transform">expand_more</span>
+</summary>
+<div class="px-stack-lg py-stack-lg border-x border-b border-outline-variant rounded-b-xl -mt-2 bg-white">
+<p class="text-body-md">Wake up to the sounds of the Beas river. Today we head to the high altitudes of Solang Valley for paragliding and zorbing.</p>
+</div>
+</details>
+</div>
+</section>
+<!-- Inclusions & Exclusions -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg" id="inclusions">
+<div class="bg-surface-container-low p-stack-lg rounded-xl">
+<h3 class="font-headline-md text-headline-md text-primary mb-stack-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-green-600">check_circle</span> Inclusions
+                        </h3>
+<ul class="space-y-stack-md">
+<li class="flex items-start gap-base text-body-md">
+<span class="material-symbols-outlined text-green-600 text-[20px]">done</span>
+                                05 Nights Accommodation in 4-Star Hotels
+                            </li>
+<li class="flex items-start gap-base text-body-md">
+<span class="material-symbols-outlined text-green-600 text-[20px]">done</span>
+                                Daily Breakfast and Dinner at Hotels
+                            </li>
+<li class="flex items-start gap-base text-body-md">
+<span class="material-symbols-outlined text-green-600 text-[20px]">done</span>
+                                All Airport/Station Transfers in Private AC SUV
+                            </li>
+<li class="flex items-start gap-base text-body-md">
+<span class="material-symbols-outlined text-green-600 text-[20px]">done</span>
+                                Sightseeing as per Itinerary with Expert Guide
+                            </li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-stack-lg rounded-xl">
+<h3 class="font-headline-md text-headline-md text-primary mb-stack-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-error">cancel</span> Exclusions
+                        </h3>
+<ul class="space-y-stack-md">
+<li class="flex items-start gap-base text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-error text-[20px]">close</span>
+                                Airfare / Train Tickets to Departure Point
+                            </li>
+<li class="flex items-start gap-base text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-error text-[20px]">close</span>
+                                Lunch and Personal Expenses
+                            </li>
+<li class="flex items-start gap-base text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-error text-[20px]">close</span>
+                                Adventure Sport Charges (Paragliding, etc.)
+                            </li>
+<li class="flex items-start gap-base text-body-md text-on-surface-variant">
+<span class="material-symbols-outlined text-error text-[20px]">close</span>
+                                Travel Insurance (Highly Recommended)
+                            </li>
+</ul>
+</div>
+</section>
+<!-- Hotel Details -->
+<section id="hotels">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-stack-lg">Where You'll Stay</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+<div class="group border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A luxury boutique hotel in Shimla with classic colonial architecture, white-washed walls, and large bay windows offering panoramic views of the foggy Himalayan foothills. The hotel exterior is surrounded by manicured flower beds and stone-paved walkways, reflecting a high-trust, professional hospitality brand. The lighting is soft and overcast, emphasizing a calm and premium atmosphere." src="https://lh3.googleusercontent.com/aida/AP1WRLu_EvDSrd0tiQAO7RmNulHAGKTZvzk5-2XOcw3kCiFu5CJcJUuyntHzxEdfKMkhsaErWSS9tSj9tX8s0YGK5ymy1ercC8SneEN42Rpzm2g90_XqBWaFV6STKqL9YRYzXcm2uRxx47A3YlpRWRH-8WQZ9Hog_ojMR8t_a6MwNQe01MNP5AOVpNX2aLzGGvB9_pEKXd0PhOYzgfG30obSoY8fzlMTgfArWadtmV2B05RrlfIVSTZHeFTAMrc"/>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-headline-md text-headline-md">Radisson Jass Shimla</h4>
+<div class="flex text-secondary text-[14px]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-sm flex items-center gap-1 mb-base">
+<span class="material-symbols-outlined text-[16px]">location_on</span> Goodwood Estate, Shimla
+                                </p>
+<div class="flex gap-2">
+<span class="bg-surface-container px-2 py-1 rounded text-[12px] font-label-md">Free Wifi</span>
+<span class="bg-surface-container px-2 py-1 rounded text-[12px] font-label-md">Mountain View</span>
+</div>
+</div>
+</div>
+<div class="group border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern resort room in Manali with high ceilings and expansive floor-to-ceiling glass windows that perfectly frame the snow-covered pine forests outside. The interior features warm wood paneling, a plush king-sized bed with white linens, and contemporary furniture. The morning light pours in, creating a bright and airy modern aesthetic that signals luxury and comfort." src="https://lh3.googleusercontent.com/aida/AP1WRLtECDNxMz9jNkCX-7CNPVv-TRcYBkTrlj_jpphvXGicsItHjazENKBQOZE2gLb08cU0oN2w30Fxe0qBEP745UubpzwQRjPlmR-c3YHptOqWPDK41cL4QV1ZHpNFFXTCz9TnLXnPPp8xanpn9EPMA9IZ9cE9pg6vritoKGa6kGGKXNMryQTEHDTSAtisBWPYjUv6PkwNL98ejOK0BqUACoea5J-12bjYmJj5h3BmdiTI73rWnOJIJkLcl3k"/>
+</div>
+<div class="p-stack-md">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-headline-md text-headline-md">The Himalayan Resort</h4>
+<div class="flex text-secondary text-[14px]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-body-sm flex items-center gap-1 mb-base">
+<span class="material-symbols-outlined text-[16px]">location_on</span> Hadimba Road, Manali
+                                </p>
+<div class="flex gap-2">
+<span class="bg-surface-container px-2 py-1 rounded text-[12px] font-label-md">Spa</span>
+<span class="bg-surface-container px-2 py-1 rounded text-[12px] font-label-md">Bonfire</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Reviews -->
+<section id="reviews">
+<div class="flex items-center justify-between mb-stack-lg">
+<h2 class="font-headline-lg text-headline-lg text-primary">Traveler Reviews</h2>
+<button class="text-primary font-label-md hover:underline">Read All 124 Reviews</button>
+</div>
+<div class="space-y-stack-lg">
+<div class="p-stack-lg bg-surface-container-low rounded-xl">
+<div class="flex justify-between items-start mb-stack-md">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 bg-primary-fixed rounded-full flex items-center justify-center text-primary font-bold">AS</div>
+<div>
+<p class="font-label-md">Ananya Sharma</p>
+<p class="text-on-surface-variant text-body-sm">Travelled Oct 2023</p>
+</div>
+</div>
+<div class="flex text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-body-md text-on-surface-variant italic">"This was my first group trip and Google A Trip made it so easy! The hotels were fantastic, especially the one in Manali. Our guide, Deepak, was very knowledgeable and patient. Highly recommend this itinerary for anyone visiting Himachal for the first time."</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Sticky Booking Card -->
+<aside class="sticky top-28 space-y-stack-lg">
+<div class="glass-card p-stack-lg rounded-2xl shadow-xl border border-outline-variant">
+<div class="flex items-baseline gap-1 mb-stack-lg">
+<span class="text-on-surface-variant font-label-md">Starting from</span>
+<span class="font-price-display text-[32px] text-primary">₹24,500</span>
+<span class="text-on-surface-variant font-body-sm">/ person</span>
+</div>
+<div class="space-y-stack-md mb-stack-lg">
+<div>
+<label class="block font-label-md text-on-surface-variant mb-1 ml-1">Departure Date</label>
+<div class="relative">
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-stack-md py-3 font-body-md focus:ring-2 focus:ring-primary focus:outline-none appearance-none">
+<option>12 Oct - 17 Oct (Best Value)</option>
+<option>05 Nov - 10 Nov</option>
+<option>22 Dec - 27 Dec</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">calendar_month</span>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-on-surface-variant mb-1 ml-1">Travelers</label>
+<div class="relative">
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-stack-md py-3 font-body-md focus:ring-2 focus:ring-primary focus:outline-none appearance-none">
+<option>02 Adults</option>
+<option>01 Adult</option>
+<option>03 Adults</option>
+<option>04 Adults + 1 Child</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none">group</span>
+</div>
+</div>
+</div>
+<div class="space-y-stack-md">
+<button class="w-full bg-secondary-container text-white font-label-md text-label-md py-4 rounded-lg shadow-lg hover:shadow-xl hover:opacity-95 transition-all active:scale-95">Book Now</button>
+<button class="w-full flex items-center justify-center gap-2 border-2 border-primary text-primary font-label-md text-label-md py-4 rounded-lg hover:bg-primary-container/5 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chat</span> WhatsApp Inquiry
+                        </button>
+</div>
+<div class="mt-stack-lg pt-stack-lg border-t border-outline-variant space-y-stack-md">
+<div class="flex items-center gap-stack-md text-green-700">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span class="text-body-sm font-label-md">Price Match Guarantee</span>
+</div>
+<div class="flex items-center gap-stack-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span class="text-body-sm">Free cancellation up to 7 days before</span>
+</div>
+</div>
+</div>
+<!-- Trusted Badge -->
+<div class="bg-surface-container p-stack-md rounded-xl flex items-center gap-stack-md">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A professional business logo of a verified travel agency featuring clean geometric lines and a deep blue color palette. The logo is set against a neutral, high-key background to maintain a professional and trustworthy aesthetic, consistent with a premium travel marketplace." src="https://lh3.googleusercontent.com/aida/AP1WRLv3C_2FK7Usb1Gh0P0oXqG6eLYVRduAM7DMZBVNDQOU-UosxhVNA648ITIr2eEkIv5YIiIB0fQOowm60oZtiQ8SyM9ZzO1YclHpaoUk-rvb4oCGtZ-20kaf7jBKzayYSQPYM76M6yC6mjbEbGS2SArx8BWlRhTtz7Uecd_9QhNJ4gqGZniJVPQ5mLfb6TQ3opdVKoxhA3hC5MBhaCKAZ6V5rg5kSnPC-n6PeV_EYDruwYZAciWIyGvbW2E"/>
+<div>
+<p class="font-label-md">Verified Organizer</p>
+<p class="text-[12px] text-on-surface-variant">Himachal Tourism Partner</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-inverse-surface border-t border-outline-variant mt-section-gap">
+<div class="w-full py-section-gap px-gutter max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-stack-lg">
+<div class="md:col-span-2">
+<div class="text-headline-md font-headline-md font-bold text-on-surface dark:text-inverse-on-surface mb-stack-md">Google A Trip</div>
+<p class="text-on-surface-variant dark:text-surface-variant font-body-sm max-w-sm mb-stack-lg">Making high-end group travel effortless and reliable. We connect travelers with the best local organizers for unforgettable Himalayan experiences.</p>
+<div class="flex gap-stack-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">public</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+</div>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-stack-md">Explore</h4>
+<ul class="space-y-base">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm" href="#">About Us</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm" href="#">Contact</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm" href="#">WhatsApp Support</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-stack-md">Legal</h4>
+<ul class="space-y-base">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors text-body-sm" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="w-full py-stack-lg px-gutter max-w-container-max mx-auto border-t border-outline-variant/30 text-center text-body-sm text-on-surface-variant">
+            © 2024 Google A Trip. All rights reserved.
+        </div>
+</footer>
+<!-- Mobile Sticky Bar -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-outline-variant p-stack-md flex justify-between items-center z-50 shadow-[0_-4px_12px_rgba(0,0,0,0.1)]">
+<div>
+<p class="text-[12px] text-on-surface-variant">Price from</p>
+<p class="font-price-display text-primary">₹24,500</p>
+</div>
+<button class="bg-secondary-container text-white px-stack-lg py-3 rounded-lg font-label-md text-label-md">Book Now</button>
+</div>
+<script>
+        // Micro-interaction for smooth scrolling to sections
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Simple accordion logic enhancement (exclusive accordion if needed)
+        const details = document.querySelectorAll("details.itinerary-accordion");
+        details.forEach((targetDetail) => {
+            targetDetail.addEventListener("click", () => {
+                details.forEach((detail) => {
+                    if (detail !== targetDetail) {
+                        detail.removeAttribute("open");
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>
